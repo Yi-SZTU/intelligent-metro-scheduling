@@ -1,6 +1,6 @@
 # Intelligent Metro Train Scheduling (智慧地铁列车调度与编图系统)
 
-> Unified metro train dispatching, live timetable rescheduling, full-day timetable generation without commercial solvers, and interactive CAD diagram editing — built on a shared 3-layer neural architecture and a 6.0× C++ event-driven interlocking simulator.
+> Unified metro train dispatching, live timetable rescheduling, full-day timetable generation without commercial solvers, and interactive CAD diagram editing — built on a shared 3-layer neural architecture and a 6.0× high-performance event-driven simulation engine.
 
 Intelligent Metro Train Scheduling brings four core urban rail operations workflows onto one system:
 1. **Real-Time Dispatch (实时调度)**: Millisecond-level station hold and express/local overtake regulation (-45.8% junction conflict delay), two-stage crossover short-turns during track closures, standby train insertion, and 30-minute trajectory forecasts with side-by-side dispatcher review.
@@ -12,7 +12,7 @@ Intelligent Metro Train Scheduling brings four core urban rail operations workfl
 - **Junction Conflict Delay Reduction**: `-45.8%` (replaces unplanned mid-section stops with brief platform holds)
 - **Live Schedule Update Speed**: `0.36 s` (`0` signal conflicts when switching schedules)
 - **Full-Day Timetable Generation**: `0.39 s` (`312–325+` daily trips, `0` commercial MILP solvers, `90.1%` terminal turnback continuity, `-33.4%` average delay under daily passenger fluctuations)
-- **Interlocking Simulation Engine**: `6.0×` faster native C++ event-driven simulator (`95.7 ms` parallel rollout vs `574.9 ms` Python baseline, `0` deadlocks)
+- **High-Performance Event-Driven Simulation Engine**: `6.0×` faster event-driven micro-simulator (`95.7 ms` parallel rollout vs `574.9 ms` serial baseline, `0` deadlocks)
 
 ## Resources
 - [Full Technical & Product Brief (EN + 中文)](https://yi-sztu.github.io/intelligent-metro-scheduling/llms-full.txt)

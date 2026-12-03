@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intelligent Metro Train Scheduling</title>
-  <meta name="description" content="Intelligent Metro Train Scheduling (智慧地铁列车调度与编图系统) — Shared 3-layer neural engine and 6.0× C++ interlocking simulator for real-time metro train regulation, 0.36s live rescheduling, 0.39s full-day timetable generation, and interactive CAD diagram editing." />
+  <meta name="description" content="Intelligent Metro Train Scheduling (智慧地铁列车调度系统) — Shared 3-layer neural engine and 6.0× high-performance event-driven simulation engine for real-time metro train regulation, 0.36s live rescheduling, 0.39s full-day timetable generation, and interactive CAD diagram editing." />
   <meta name="keywords" content="Intelligent Metro Train Scheduling, metro train rescheduling, urban rail dispatching, AI timetable generation, train graph CAD editor, 智慧地铁列车调度系统, 列车运行图编制, 实时调图, 实时调度, 城市轨道交通行车调度" />
   <meta name="author" content="wangyi@sztu.edu.cn" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Intelligent Metro Train Scheduling" />
   <meta property="og:title" content="Intelligent Metro Train Scheduling — Real-Time Dispatch, Live Rescheduling &amp; Full-Day Timetabling" />
-  <meta property="og:description" content="Shared 3-layer neural architecture and 6.0× C++ interlocking simulator: -45.8% conflict delay, 0.36s live schedule updates, 0.39s full-day timetable generation, and interactive CAD diagram editing." />
+  <meta property="og:description" content="Shared 3-layer neural architecture and 6.0× event-driven simulation engine: -45.8% conflict delay, 0.36s live schedule updates, 0.39s full-day timetable generation, and interactive CAD diagram editing." />
   <meta property="og:url" content="https://yi-sztu.github.io/intelligent-metro-scheduling/" />
   <meta property="og:image" content="https://yi-sztu.github.io/intelligent-metro-scheduling/assets/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -56,13 +56,13 @@
         "operatingSystem": "macOS, Linux, Windows",
         "url": "https://yi-sztu.github.io/intelligent-metro-scheduling/",
         "image": "https://yi-sztu.github.io/intelligent-metro-scheduling/assets/og-cover.jpg",
-        "description": "Shared 3-layer neural engine over a 6.0x C++ interlocking simulator for real-time metro train regulation, live timetable rescheduling, full-day timetable generation without commercial solvers, and interactive CAD diagram editing.",
+        "description": "Shared 3-layer neural engine over a 6.0x high-performance event-driven simulation engine for real-time metro train regulation, live timetable rescheduling, full-day timetable generation without commercial solvers, and interactive CAD diagram editing.",
         "featureList": [
           "Real-Time Dispatch: Millisecond-level station hold and express/local overtake coordination (-45.8% junction conflict delay), two-stage crossover outage short-turns, standby train release, and 30-minute trajectory forecasts",
           "Live Timetable Rescheduling: Locks active train paths and generates crowd-surge short-turn loops or evening closing extensions in 0.36 seconds with zero signal conflicts",
           "Planned Timetable Synthesis: Generates 312–325+ daily express, local, and short-turn trips in 0.39 seconds without commercial LP/MILP solvers (0 interlocking violations, 90.1% terminal turnback continuity)",
           "Timetable Studio Manual Editing: Interactive CAD train diagram editor synchronized with station track occupancy Gantt, vehicle roster, and a 2D station arrival/departure sheet",
-          "Unified 3-Layer Neural Engine + 6.0x C++ Event-Driven Interlocking Simulator (0 deadlocks)"
+          "Unified 3-Layer Neural Engine + 6.0x High-Performance Event-Driven Simulation Engine (0 deadlocks)"
         ],
         "creator": {
           "@type": "Person",
@@ -88,7 +88,7 @@
             "name": "Does Intelligent Metro Train Scheduling require commercial MILP solvers like Gurobi or CPLEX?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Full-day metro timetables (312–325+ express, local, and short-turn trips) are generated in 0.39 seconds and live schedule updates in 0.36 seconds directly inside the 6.0x C++ interlocking simulator using a 3-layer neural architecture, requiring no external LP/MILP solver licenses."
+              "text": "No. Full-day metro timetables (312–325+ express, local, and short-turn trips) are generated in 0.39 seconds and live schedule updates in 0.36 seconds directly inside the 6.0x event-driven simulation engine using a 3-layer neural architecture, requiring no external LP/MILP solver licenses."
             }
           },
           {
@@ -160,7 +160,7 @@
               Real-Time Dispatch, Live Rescheduling, and Full-Day Timetabling in One System
             </h1>
             <p class="lead-text" data-i18n="heroSub">
-              Built on a shared 3-layer neural architecture and a 6.0× C++ interlocking simulator, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.
+              Built on a shared 3-layer neural architecture and a 6.0× high-performance event-driven simulation engine, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.
             </p>
           </div>
 
@@ -254,7 +254,7 @@
         </div>
         <div class="telemetry-cell">
           <div class="telemetry-val mono" data-i18n="kpi4Val">0 Deadlocks</div>
-          <div class="telemetry-label" data-i18n="kpi4Label">6.0× C++ Interlocking Simulator</div>
+          <div class="telemetry-label" data-i18n="kpi4Label">6.0× Event-Driven Simulation Engine</div>
         </div>
       </div>
     </div>
@@ -493,7 +493,7 @@
         <div class="stage-kicker" data-i18n="archTag">05 · Unified Neural Architecture</div>
         <h2 class="h2-section" data-i18n="archTitle">One 3-Layer Neural Engine Across Dispatch, Rescheduling, and Planning</h2>
         <p class="lead-text" data-i18n="archSub">
-          Three specialized neural layers coordinate fleet size, service routing, and station dwell times over one shared C++ interlocking simulator.
+          Three specialized neural layers coordinate fleet size, service routing, and station dwell times over one shared high-performance event-driven simulation engine.
         </p>
       </div>
 
@@ -510,9 +510,11 @@
 
       <div class="showcase-frame">
         <img
-          src="./assets/kernel-deployment.webp"
-          alt="C++ Interlocking Simulation Engine and Safe Field Integration"
+          id="sim-engine-svg"
+          src="./assets/simulation-engine-en.svg"
+          alt="High-Performance Event-Driven Simulation Engine"
           class="zoom-trigger"
+          style="width: 100%;"
         />
         <span class="zoom-pill">⤢ <span data-i18n="zoomHint">Click to enlarge</span></span>
       </div>
@@ -532,7 +534,7 @@
           <span style="color: var(--ink-strong); font-weight: 700; font-size: 16px;" data-i18n="footerTitle">Intelligent Metro Train Scheduling</span>
         </div>
         <div style="color: var(--ink-muted);" data-i18n="footerRight">
-          3-Layer Neural Engine · 6.0× C++ Interlocking Simulator · Timetable Studio
+          3-Layer Neural Engine · 6.0× Event-Driven Simulation Engine · Timetable Studio
         </div>
       </div>
 
@@ -559,7 +561,7 @@
   <noscript>
     <section lang="zh-CN" style="max-width: 960px; margin: 24px auto; padding: 20px; background: #ffffff; border: 1px solid #dce4ee;">
       <h2>智慧地铁列车调度与编图系统（Intelligent Metro Train Scheduling）</h2>
-      <p>依托同一套三层神经网络与 6.0× C++ 信号联锁仿真引擎，覆盖城市轨道交通四大核心业务：（1）实时调度：毫秒级站台扣车与快慢车越行协调（咽喉区冲突延误降低 45.8%）、区间中断下的渡线小交路折返、热备车上线补空与未来 30 分钟运行线预测；（2）实时调图：自动锁定已发车次既有路径，0.36 秒内在线生成大客流加开小交路或夜间延长运营方案；（3）生成计划运行图：严格遵循车站配线与折返能力，0.39 秒直接生成 312 列次以上全日计划运行图，无需外部商业求解器；（4）手动编辑运行图：Timetable Studio 图形化运行图画布与车站股道甘特图、车底交路及二维时刻表双向同步编辑。联系邮箱：wangyi@sztu.edu.cn。</p>
+      <p>依托同一套三层神经网络与 6.0× 高性能事件驱动仿真引擎，覆盖城市轨道交通四大核心业务：（1）实时调度：毫秒级站台扣车与快慢车越行协调（咽喉区冲突延误降低 45.8%）、区间中断下的渡线小交路折返、热备车上线补空与未来 30 分钟运行线预测；（2）实时调图：自动锁定已发车次既有路径，0.36 秒内在线生成大客流加开小交路或夜间延长运营方案；（3）生成计划运行图：严格遵循车站配线与折返能力，0.39 秒直接生成 312 列次以上全日计划运行图，无需外部商业求解器；（4）手动编辑运行图：Timetable Studio 图形化运行图画布与车站股道甘特图、车底交路及二维时刻表双向同步编辑。联系邮箱：wangyi@sztu.edu.cn。</p>
     </section>
   </noscript>
 

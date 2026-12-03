@@ -1,6 +1,6 @@
 # Intelligent Metro Train Scheduling — Product Showcase (GitHub Pages)
 
-Zero-dependency, production-ready static product showcase website for **Intelligent Metro Train Scheduling**, unifying **Real-Time Dispatch → Live Timetable Amendment → Planned Timetable Synthesis → Manual Timetable Editing** on a single 3-Layer Hierarchical Neural Architecture and a `6.0×` native C++ interlocking simulator.
+Zero-dependency, production-ready static product showcase website for **Intelligent Metro Train Scheduling**, unifying **Real-Time Dispatch → Live Timetable Rescheduling → Planned Timetable Synthesis → Manual Timetable Editing** on a single 3-Layer Hierarchical Neural Architecture and a `6.0×` High-Performance Event-Driven Simulation Engine.
 
 ## Local Preview
 

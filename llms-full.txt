@@ -10,9 +10,9 @@ Contact / 联系邮箱: wangyi@sztu.edu.cn
 
 **Intelligent Metro Train Scheduling** is an AI-powered train regulation and timetabling system for urban rail transit lines (including mixed express/local and multi-short-turn metro corridors). Traditional operations rely on separate tools: commercial MILP solvers that take minutes or hours for offline timetabling, manual rule adjustments during disruptions, and fixed-headway control loops in real time.
 
-This system unifies **real-time dispatch**, **live timetable rescheduling**, **full-day timetable generation**, and **interactive manual editing** on one shared **3-layer neural architecture** coupled directly with a **6.0× C++ event-driven signaling and interlocking simulator**. Every generated or adjusted schedule respects track occupancy, turnout locking, and terminal turnback capacity with zero deadlocks.
+This system unifies **real-time dispatch**, **live timetable rescheduling**, **full-day timetable generation**, and **interactive manual editing** on one shared **3-layer neural architecture** coupled directly with a **6.0× high-performance event-driven simulation engine**. Every generated or adjusted schedule respects track occupancy, turnout locking, and terminal turnback capacity with zero deadlocks.
 
-在传统城市轨道交通运营中，离线运行图编制（依赖商业整数规划求解器）、突发事件在线调图与日常实时控车往往相互独立。本系统基于同一套三层神经网络与 6.0× C++ 信号联锁仿真引擎，统一覆盖**实时调度、实时调图、生成计划运行图与图形化手动编辑运行图**四个环节，所有调度与编图结果均直接满足车站配线与联锁安全约束。
+在传统城市轨道交通运营中，离线运行图编制（依赖商业整数规划求解器）、突发事件在线调图与日常实时控车往往相互独立。本系统基于同一套三层神经网络与 6.0× 高性能事件驱动仿真引擎，统一覆盖**实时调度、实时调图、生成计划运行图与图形化手动编辑运行图**四个环节，所有调度与编图结果均直接满足车站配线与联锁安全约束。
 
 ---
 
@@ -39,12 +39,12 @@ This system unifies **real-time dispatch**, **live timetable rescheduling**, **f
 
 ---
 
-## 3. Shared 3-Layer Neural Architecture & C++ Simulator (三层神经网络与仿真引擎)
+## 3. Shared 3-Layer Neural Architecture & High-Performance Event-Driven Simulation Engine (三层神经网络与高性能事件驱动仿真引擎)
 
 1. **Layer 1 · Fleet & Headway Network (`配车与发车间隔网络`)**: Coordinates terminal standby train releases in real time, active train counts during live rescheduling, and peak/off-peak fleet sizing in full-day planning.
 2. **Layer 2 · Routing & Overtake Network (`交路与越行方案网络`)**: Selects crossover short-turns during track closures, targeted short-turn loops during crowd surges, and express/local overtake patterns in full-day schedules.
 3. **Layer 3 · Dwell & Speed Regulation Network (`站停与精细控车网络`)**: Regulates station holding times, smooths headways across live schedule switches, and allocates dwell buffers for full-speed express overtakes.
-4. **C++ Event-Driven Interlocking Simulator & Safety Check (`6.0× C++ 信号联锁仿真与安全校验`)**: Runs parallel rollouts in `95.7 ms` (`6.0×` faster than Python serial execution) and filters out any infeasible interlocking action before execution across shadow forecast, dispatcher-advisory, and scoped autonomous deployment stages.
+4. **High-Performance Event-Driven Simulation Engine (`6.0× 高性能事件驱动仿真引擎与安全校验`)**: Runs parallel rollouts in `95.7 ms` (`6.0×` faster than serial baseline simulation) and filters out any infeasible interlocking action before execution across shadow forecast, dispatcher-advisory, and scoped autonomous deployment stages.
 
 ---
 
