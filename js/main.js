@@ -117,6 +117,14 @@ function applyLanguage(lang) {
   document.getElementById("lang-en").classList.toggle("active", lang === "en");
   document.getElementById("lang-zh").classList.toggle("active", lang === "zh");
 
+  const engineSvg = document.getElementById("sim-engine-svg");
+  if (engineSvg) {
+    engineSvg.src =
+      lang === "zh"
+        ? "./assets/simulation-engine-zh.svg"
+        : "./assets/simulation-engine-en.svg";
+  }
+
   updateHeroSlideUI(false);
   renderNeuralCards();
   if (canvasCtrl) {

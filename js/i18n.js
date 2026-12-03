@@ -16,7 +16,7 @@ export const I18N = {
     heroTitle:
       "Real-Time Dispatch, Live Rescheduling, and Full-Day Timetabling in One System",
     heroSub:
-      "Built on a shared 3-layer neural architecture and a 6.0× C++ interlocking simulator, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.",
+      "Built on a shared 3-layer neural architecture and a 6.0× high-performance event-driven simulation engine, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.",
     heroCtaPrimary: "Explore Capabilities ↓",
     heroCtaSecondary: "3-Layer Neural Core",
 
@@ -63,7 +63,7 @@ export const I18N = {
     kpi3Val: "0.39 s",
     kpi3Label: "Full-Day Timetable Generation",
     kpi4Val: "0 Deadlocks",
-    kpi4Label: "6.0× C++ Interlocking Simulator",
+    kpi4Label: "6.0× Event-Driven Simulation Engine",
 
     s1Tag: "01 · Real-Time Dispatch",
     s1Title: "Express/Local Overtake Control & Track Outage Recovery",
@@ -158,7 +158,7 @@ export const I18N = {
     archTitle:
       "One 3-Layer Neural Engine Across Dispatch, Rescheduling, and Planning",
     archSub:
-      "Three specialized neural layers coordinate fleet size, service routing, and station dwell times over one shared C++ interlocking simulator.",
+      "Three specialized neural layers coordinate fleet size, service routing, and station dwell times over one shared event-driven interlocking simulator.",
     neuralCards: [
       {
         title: "Layer 1 · Fleet & Headway",
@@ -194,7 +194,7 @@ export const I18N = {
 
     footerTitle: "Intelligent Metro Train Scheduling",
     footerRight:
-      "3-Layer Neural Engine · 6.0× C++ Interlocking Simulator · Timetable Studio",
+      "3-Layer Neural Engine · 6.0× Event-Driven Simulation Engine · Timetable Studio",
     footerContactLabel: "Contact:",
   },
 
@@ -210,7 +210,7 @@ export const I18N = {
     heroEyebrow: "基于三层神经网络的智能行车调度与编图",
     heroTitle: "实时控车、在线调图与全日运行图编制一体化平台",
     heroSub:
-      "依托同一套三层神经网络与 6.0× C++ 信号联锁仿真引擎，覆盖日常与故障实时控车、运行图在线调整、全日计划运行图自动生成及图形化手动编图。",
+      "依托同一套三层神经网络与 6.0× 高性能事件驱动仿真引擎，覆盖日常与故障实时控车、运行图在线调整、全日计划运行图自动生成及图形化手动编图。",
     heroCtaPrimary: "查看核心功能 ↓",
     heroCtaSecondary: "三层神经网络架构",
 
@@ -253,7 +253,7 @@ export const I18N = {
     kpi3Val: "0.39 秒",
     kpi3Label: "全日计划运行图生成",
     kpi4Val: "0 死锁",
-    kpi4Label: "6.0× C++ 信号联锁仿真校验",
+    kpi4Label: "6.0× 高性能事件驱动仿真引擎",
 
     s1Tag: "01 · 实时调度",
     s1Title: "快慢车越行协调与区间中断恢复",
@@ -338,7 +338,7 @@ export const I18N = {
     archTag: "05 · 三层神经网络架构",
     archTitle: "同一套三层神经网络，驱动实时控车、在线调图与全日排图",
     archSub:
-      "配车规模、交路越行与站停控制三层网络协同决策，统一运行在 C++ 信号联锁仿真引擎之上。",
+      "配车规模、交路越行与站停控制三层网络协同决策，统一运行在高性能事件驱动仿真引擎之上。",
     neuralCards: [
       {
         title: "第一层 · 配车与发车间隔网络",
@@ -373,7 +373,7 @@ export const I18N = {
     ],
 
     footerTitle: "智慧地铁列车调度与编图系统",
-    footerRight: "三层协同神经网络 · 6.0× C++ 信号联锁仿真引擎 · Timetable Studio 编图工作台",
+    footerRight: "三层协同神经网络 · 6.0× 高性能事件驱动仿真引擎 · Timetable Studio 编图工作台",
     footerContactLabel: "联系邮箱：",
   },
 };
