@@ -595,6 +595,7 @@ img {
 
 /* Clean Showcase Media Frame */
 .showcase-frame {
+  position: relative;
   border-radius: 8px;
   border: 1px solid var(--border-hairline);
   background: #ffffff;
@@ -604,6 +605,34 @@ img {
 
 .zoom-trigger {
   cursor: zoom-in;
+}
+
+.zoom-pill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  opacity: 0.85;
+  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.showcase-frame:hover .zoom-pill,
+.carousel-stage:hover .zoom-pill {
+  opacity: 1;
+  color: var(--brand-primary);
+  border-color: var(--border-strong);
 }
 
 /* 3-Pillar Highlight Row */
@@ -639,10 +668,45 @@ img {
 }
 
 .pillar-stat {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 800;
   color: var(--ink-strong);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+}
+
+/* Distinct Studio Feature Cards (Breaks monotonous stat-card repetition) */
+.feature-card {
+  padding: 22px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--sig-indigo);
+  background: var(--bg-tinted);
+}
+
+.feature-card.cyan {
+  border-left-color: var(--sig-cyan);
+}
+
+.feature-card.emerald {
+  border-left-color: var(--sig-emerald);
+}
+
+.feature-badge-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.chart-hint {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .pillar-title {
