@@ -169,7 +169,18 @@ img {
   border-bottom-color: var(--sig-cyan);
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1200px) {
+  .top-header-inner {
+    padding: 0 18px;
+    gap: 10px;
+  }
+  .nav-links {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 980px) {
   .nav-links {
     display: none;
   }
