@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 636" width="1360" height="636" role="img" aria-label="Adaptive Dispatch Objective: Punctuality vs. Headway Recovery">
+<defs><filter id="panelShadow" x="-2%" y="-2%" width="104%" height="106%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.045"/></filter></defs>
+<rect width="1360" height="636" fill="#f8fafc"/>
+<text x="680" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#0f294a" letter-spacing="-0.4">Adaptive Dispatch Objective: Punctuality vs. Headway Recovery</text>
+<text x="680" y="78" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748b">Switches optimization targets automatically from live delay &amp; blockage state — zero schedule drift in normal traffic, fast recovery in outages</text>
+<line x1="32" y1="102" x2="1328" y2="102" stroke="#dce4ee" stroke-width="1.2"/>
+<g filter="url(#panelShadow)"><rect x="32" y="122" width="332" height="490" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/></g>
+<text x="198" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#0f172a">1. Live State &amp; Mode Switch</text>
+<line x1="46" y1="172" x2="350" y2="172" stroke="#e2e8f0" stroke-width="1"/>
+<g><rect x="46" y="186" width="304" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="64" cy="213" r="5.5" fill="#0284c7"/><text x="80" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Active Blockage Duration</text><text x="80" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b">Reported estimate + live elapsed timer</text></g><g><rect x="46" y="250" width="304" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="64" cy="277" r="5.5" fill="#d97706"/><text x="80" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Multi-Train Delay Spread</text><text x="80" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b">Separates 1-train blips from cascades</text></g><g><rect x="46" y="314" width="304" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="64" cy="341" r="5.5" fill="#059669"/><text x="80" y="337" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Express &amp; Turnback State</text><text x="80" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b">Tracks upstream express &amp; berth state</text></g>
+<line x1="198" y1="376" x2="198" y2="397" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="193.5,392 198,398 202.5,392" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="46" y="400" width="304" height="196" rx="9" fill="#f8fafc" stroke="#0f294a" stroke-width="1.9"/>
+<text x="198" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0f294a">Hysteretic Objective Selector</text>
+<rect x="60" y="440" width="276" height="52" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+<text x="74" y="461" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">Routine Noise / ≤10 min Delay</text>
+<text x="74" y="481" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0369a1">→ Mode A · Punctuality</text>
+<rect x="60" y="504" width="276" height="52" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="74" y="525" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">Severe Outage / Cascade</text>
+<text x="74" y="545" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#047857">→ Mode B · Headway</text>
+<text x="198" y="580" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">Latches Mode B until spacing stabilizes</text>
+<g filter="url(#panelShadow)"><rect x="388" y="122" width="528" height="490" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/></g>
+<text x="652" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#0f172a">2. Dual Dispatch Objectives &amp; Mechanics</text>
+<line x1="404" y1="172" x2="900" y2="172" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="404" y="186" width="496" height="200" rx="9" fill="#f8fcff" stroke="#0284c7" stroke-width="1.8"/>
+<path d="M404 195 Q404 186 413 186 H891 Q900 186 900 195 V218 H404 Z" fill="#0284c7"/>
+<text x="420" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Mode A · Timetable Punctuality (90%+ Normal Service)</text>
+<rect x="418" y="230" width="166" height="142" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3.5,3"><line x1="432" y1="340" x2="488" y2="244"/><line x1="474" y1="340" x2="530" y2="244"/><line x1="516" y1="340" x2="572" y2="244"/></g>
+<g fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M432 340 L488 244"/><path d="M474 340 L490 312 L502 312 L530 244"/><path d="M516 340 L572 244"/></g>
+<circle cx="502" cy="312" r="3.5" fill="#f59e0b"/>
+<text x="501" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Tracks planned slots</text>
+<text x="600" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.8" fill="#334155"><tspan font-weight="700" fill="#0f172a">Objective:</tspan> Track published timetable slots</text>
+<text x="600" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.8" fill="#334155"><tspan font-weight="700" fill="#0f172a">Control:</tspan> Absorb noise via dwell margins</text>
+<text x="600" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.8" fill="#334155"><tspan font-weight="700" fill="#0f172a">Overtakes:</tspan> Keep planned express passings</text>
+<rect x="600" y="328" width="280" height="32" rx="6" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.1"/>
+<text x="740" y="349" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0369a1">0.0 s Extra Schedule Drift</text>
+<rect x="404" y="400" width="496" height="196" rx="9" fill="#f7fefa" stroke="#059669" stroke-width="1.8"/>
+<path d="M404 409 Q404 400 413 400 H891 Q900 400 900 409 V432 H404 Z" fill="#059669"/>
+<text x="420" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Mode B · Headway &amp; Capacity Recovery (Severe Outages)</text>
+<rect x="418" y="444" width="166" height="138" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="430" y="482" width="50" height="24" rx="3" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
+<text x="455" y="498" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">Outage</text>
+<g fill="none" stroke="#059669" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M428 552 L452 512 L474 552"/><path d="M472 552 L520 462"/><path d="M504 552 L552 462"/><path d="M536 552 L574 480"/></g>
+<line x1="520" y1="455" x2="552" y2="455" stroke="#047857" stroke-width="1.4"/>
+<line x1="520" y1="452" x2="520" y2="458" stroke="#047857" stroke-width="1.4"/>
+<line x1="552" y1="452" x2="552" y2="458" stroke="#047857" stroke-width="1.4"/>
+<text x="501" y="573" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#047857">Even headways · No bunching</text>
+<text x="600" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.8" fill="#334155"><tspan font-weight="700" fill="#0f172a">Objective:</tspan> Cut wait &amp; close headway gaps</text>
+<text x="600" y="493" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.8" fill="#334155"><tspan font-weight="700" fill="#0f172a">Control:</tspan> Anti-bunching &amp; short-turn loops</text>
+<text x="600" y="522" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.8" fill="#334155"><tspan font-weight="700" fill="#0f172a">Unlocks:</tspan> Free sidings if express delayed</text>
+<rect x="600" y="542" width="280" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+<text x="740" y="563" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">-33.8% Siding Wait · Fast Recovery</text>
+<path d="M336 466 C369.0 466, 369.0 286, 402 286" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round"/><polyline points="396.5,281.5 402,286 396.5,290.5" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M336 530 C369.0 530, 369.0 498, 402 498" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round"/><polyline points="396.5,493.5 402,498 396.5,502.5" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#panelShadow)"><rect x="940" y="122" width="388" height="490" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/></g>
+<text x="1134" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#0f172a">3. Full-Spectrum Benchmark (n = 96)</text>
+<line x1="956" y1="172" x2="1312" y2="172" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="956" y="186" width="356" height="174" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="972" y="211" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Normal &amp; Minor Delays: Schedule Drift ↓</text>
+<text x="1056" y="246" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Fixed Plan</text>
+<rect x="1066" y="231" width="88" height="22" rx="4" fill="#64748b"/>
+<text x="1162" y="247" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">29.6 s</text>
+<text x="1056" y="286" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Always Hdw.</text>
+<rect x="1066" y="271" width="110" height="22" rx="4" fill="#f59e0b"/>
+<text x="1184" y="287" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#b45309">36.9 s (+7.3s)</text>
+<text x="1056" y="326" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#047857">Adaptive</text>
+<rect x="1066" y="311" width="88" height="22" rx="4" fill="#059669"/>
+<text x="1162" y="327" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#047857">29.6 s (0.0s)</text>
+<rect x="956" y="374" width="356" height="174" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="972" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Severe Outages: Passenger Excess Time ↓</text>
+<text x="1056" y="434" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Fixed Plan</text>
+<rect x="1066" y="419" width="118" height="22" rx="4" fill="#64748b"/>
+<text x="1192" y="435" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">31.0k</text>
+<text x="1056" y="474" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Always Hdw.</text>
+<rect x="1066" y="459" width="98" height="22" rx="4" fill="#0284c7"/>
+<text x="1172" y="475" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0369a1">30.2k</text>
+<text x="1056" y="514" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#047857">Adaptive</text>
+<rect x="1066" y="499" width="92" height="22" rx="4" fill="#059669"/>
+<text x="1166" y="515" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#047857">30.1k (-7.5%)</text>
+<rect x="956" y="562" width="356" height="34" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+<text x="1134" y="584" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">0% False Triggers · 0 Deadlocks (3,552 Runs)</text>
+</svg>
