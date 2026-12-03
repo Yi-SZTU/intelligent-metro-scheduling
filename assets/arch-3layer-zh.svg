@@ -215,7 +215,7 @@
   <!-- Layer 2: Routing & Overtake Net (Cyan) -->
   <rect x="420" y="370" width="406" height="146" rx="9" fill="#f8fcff" stroke="#0284c7" stroke-width="1.8"/>
   <path d="M420 379 Q420 370 429 370 H817 Q826 370 826 379 V402 H420 Z" fill="#0284c7"/>
-  <text x="436" y="392" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">第二层 · 交路与越行方案网络</text>
+  <text x="436" y="392" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">第二层 · 运行交路与折返网络</text>
   <text x="504" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">策略价值网络</text>
   <line x1="470" y1="448" x2="504" y2="442" stroke="#94a3b8" stroke-width="1.05" opacity="0.75"/>
 <line x1="470" y1="448" x2="504" y2="457" stroke="#94a3b8" stroke-width="1.05" opacity="0.75"/>
@@ -266,7 +266,7 @@
     <circle cx="724" cy="482" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
     <circle cx="760" cy="482" r="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
   </g>
-  <text x="706" y="505" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0369a1">大小交路、越行站与折返接续</text>
+  <text x="706" y="505" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0369a1">大小交路比例、渡线折返与车底接续</text>
 
   <!-- Conditioning z2 -->
   
@@ -278,13 +278,13 @@
   <!-- Layer 3: Dwell & Speed Regulation Net (Emerald) -->
   <rect x="420" y="548" width="406" height="138" rx="9" fill="#f7fefa" stroke="#059669" stroke-width="1.8"/>
   <path d="M420 557 Q420 548 429 548 H817 Q826 548 826 557 V580 H420 Z" fill="#059669"/>
-  <text x="436" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">第三层 · 站停与精细控车网络</text>
+  <text x="436" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">第三层 · 预训练停站时间控制网络</text>
   <text x="504" y="601" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">车对交互网络</text>
   <line x1="474" y1="618" x2="534" y2="618" stroke="#cbd5e1" stroke-width="1.0"/><line x1="474" y1="618" x2="534" y2="638" stroke="#059669" stroke-width="1.8"/><line x1="474" y1="618" x2="534" y2="658" stroke="#cbd5e1" stroke-width="1.0"/><line x1="474" y1="638" x2="534" y2="618" stroke="#cbd5e1" stroke-width="1.0"/><line x1="474" y1="638" x2="534" y2="638" stroke="#059669" stroke-width="1.8"/><line x1="474" y1="638" x2="534" y2="658" stroke="#cbd5e1" stroke-width="1.0"/><line x1="474" y1="658" x2="534" y2="618" stroke="#059669" stroke-width="1.8"/><line x1="474" y1="658" x2="534" y2="638" stroke="#cbd5e1" stroke-width="1.0"/><line x1="474" y1="658" x2="534" y2="658" stroke="#cbd5e1" stroke-width="1.0"/><circle cx="474" cy="618" r="4.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/><circle cx="534" cy="618" r="4.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/><circle cx="474" cy="638" r="4.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/><circle cx="534" cy="638" r="4.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/><circle cx="474" cy="658" r="4.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/><circle cx="534" cy="658" r="4.5" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/>
   
     <line x1="558" y1="638" x2="594" y2="638" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
     <polyline points="589,633.8 594,638 589,642.2" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="706" y="601" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">站停优势曲线 A(o, δ)</text>
+  <text x="706" y="601" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">停站时间优势曲线 A(o, δ)</text>
   <!-- Crisp Dwell Advantage Curve -->
   <g>
     <line x1="632" y1="612" x2="632" y2="664" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
@@ -377,7 +377,7 @@
       <text x="1211.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#0f172a">01 · 实时调度</text>
       <rect x="1126" y="254" width="170" height="30" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1" stroke-opacity="0.45"/>
       <text x="1211.0" y="274" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">4.7–95 ms · -45.8%</text>
-      <text x="1211.0" y="312" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">站台短停、越行与折返恢复</text>
+      <text x="1211.0" y="312" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">神经网络停站控制与故障折返</text>
     </g>
     <g>
       <rect x="1110" y="368" width="202" height="136" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
