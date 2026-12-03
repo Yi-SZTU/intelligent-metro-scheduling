@@ -119,6 +119,9 @@ function applyLanguage(lang) {
 
   updateHeroSlideUI(false);
   renderNeuralCards();
+  if (canvasCtrl) {
+    canvasCtrl.setLanguage(lang);
+  }
 }
 
 function renderNeuralCards() {
@@ -210,7 +213,7 @@ async function initApp() {
   try {
     const resp = await fetch("./data/live-telemetry.json");
     const data = await resp.json();
-    canvasCtrl = new DispatchCanvasController(data);
+    canvasCtrl = new DispatchCanvasController(data, currentLang);
     canvasCtrl.renderStage2();
     canvasCtrl.renderStage3();
 

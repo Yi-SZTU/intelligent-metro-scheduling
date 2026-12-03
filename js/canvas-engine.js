@@ -1,7 +1,22 @@
 // ============================================================================
 // High-DPI HTML5 Canvas Marey Train Graph & Active Rolling-Stock Engine
-// Clean Light-Paper Rendering (#FFFFFF) · Calm Title/Sentence Case Labels
+// Full Bilingual Support (EN / 中文) · Clean Light-Paper Rendering (#FFFFFF)
 // ============================================================================
+
+const PATTERN_LABELS = {
+  en: {
+    L: "Full-Line Local",
+    E: "Express",
+    L_west: "West Short-Turn",
+    L_east: "East Short-Turn",
+  },
+  zh: {
+    L: "全程慢车",
+    E: "大站快车",
+    L_west: "西段小交路",
+    L_east: "东段小交路",
+  },
+};
 
 function formatClock(sec) {
   const s = Math.max(0, Math.round(sec));
@@ -45,8 +60,9 @@ function distToSegmentSq(px, py, x1, y1, x2, y2) {
 }
 
 export class DispatchCanvasController {
-  constructor(data) {
+  constructor(data, lang = "en") {
     this.data = data;
+    this.lang = lang;
     this.stations = data.stations;
     this.totalKm = this.stations[this.stations.length - 1].km;
 
@@ -61,19 +77,31 @@ export class DispatchCanvasController {
     this.bindStage3Hover();
   }
 
+  setLanguage(lang) {
+    this.lang = lang === "zh" ? "zh" : "en";
+    this.renderStage2();
+    this.renderStage3();
+  }
+
+  patternName(code) {
+    const map = PATTERN_LABELS[this.lang] || PATTERN_LABELS.en;
+    return map[code] || code;
+  }
+
   // --------------------------------------------------------------------------
-  // Stage 02 · Live Timetable Amendment (Clean Light Paper)
+  // Stage 02 · Live Timetable Rescheduling (Clean Light Paper)
   // --------------------------------------------------------------------------
   renderStage2(hoverTripId = null) {
     const canvas = document.getElementById("canvas-stage2");
     const fleetCanvas = document.getElementById("canvas-stage2-fleet");
     if (!canvas || !fleetCanvas) return;
 
+    const isZh = this.lang === "zh";
     const { ctx, w, h } = setupHiDPICanvas(canvas);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
-    const pad = { left: 62, right: 20, top: 26, bottom: 26 };
+    const pad = { left: 62, right: 20, top: 28, bottom: 26 };
     const pw = w - pad.left - pad.right;
     const ph = h - pad.top - pad.bottom;
 
@@ -85,12 +113,11 @@ export class DispatchCanvasController {
     const yOf = (staIdx) =>
       pad.top + ((this.totalKm - this.stations[staIdx].km) / this.totalKm) * ph;
 
-    // Shaded Frozen In-Flight Prefix Zone (Soft cool slate on white)
+    // Shaded Locked Active Zone
     const xTrig = xOf(ds.trigger_s);
     ctx.fillStyle = "#f1f5f9";
     ctx.fillRect(pad.left, pad.top, Math.max(0, xTrig - pad.left), ph);
 
-    // Surge or Extension window tint
     if (this.s2Mode === "surge") {
       const xs0 = xOf(ds.surge_start_s);
       const xs1 = xOf(ds.surge_end_s);
@@ -202,12 +229,11 @@ export class DispatchCanvasController {
     }
     ctx.restore();
 
-    // Outer plot border
     ctx.strokeStyle = "#cbd5e1";
     ctx.lineWidth = 1;
     ctx.strokeRect(pad.left, pad.top, pw, ph);
 
-    // Trigger vertical marker & clean Title-Case callout
+    // Trigger vertical marker & localized callouts
     ctx.save();
     ctx.strokeStyle = "#d97706";
     ctx.lineWidth = 2;
@@ -216,17 +242,21 @@ export class DispatchCanvasController {
     ctx.lineTo(xTrig, pad.top + ph);
     ctx.stroke();
 
-    ctx.font = "700 13px -apple-system, Inter, sans-serif";
+    ctx.font = '700 13px -apple-system, "Inter", "PingFang SC", "Noto Sans SC", sans-serif';
     ctx.textAlign = "left";
     ctx.fillStyle = "#b45309";
     const trigText =
       this.s2Mode === "surge"
-        ? "14:00 Surge Trigger · Hot-Splice (0.36 s)"
-        : "21:30 Extension Trigger · Pull-In Intercept";
+        ? isZh
+          ? "14:00 散场大客流 · 在线换图 (0.36 秒)"
+          : "14:00 Crowd Surge · Live Schedule Update (0.36 s)"
+        : isZh
+          ? "21:30 延时命令触发 · 调用拟回库车底"
+          : "21:30 Extension Trigger · Reassign Pull-In Trains";
     ctx.fillText(trigText, xTrig + 8, pad.top + 8);
 
     ctx.fillStyle = "#475569";
-    ctx.fillText("Frozen In-Flight Zone", pad.left + 10, pad.top + 8);
+    ctx.fillText(isZh ? "已发车锁定区" : "Locked Active Zone", pad.left + 10, pad.top + 8);
 
     if (this.s2Mode === "extension") {
       const xOld = xOf(ds.old_close_s);
@@ -238,7 +268,7 @@ export class DispatchCanvasController {
       ctx.lineTo(xOld, pad.top + ph);
       ctx.stroke();
       ctx.fillStyle = "#b91c1c";
-      ctx.fillText("22:30 Base Close", xOld + 5, pad.top + ph - 18);
+      ctx.fillText(isZh ? "22:30 原末班收车" : "22:30 Original Close", xOld + 5, pad.top + ph - 18);
 
       ctx.strokeStyle = "#059669";
       ctx.beginPath();
@@ -246,7 +276,7 @@ export class DispatchCanvasController {
       ctx.lineTo(xNew, pad.top + ph);
       ctx.stroke();
       ctx.fillStyle = "#047857";
-      ctx.fillText("23:30 New Close", xNew - 102, pad.top + 24);
+      ctx.fillText(isZh ? "23:30 延时后收车" : "23:30 Extended Close", xNew - (isZh ? 108 : 132), pad.top + 24);
     }
     ctx.restore();
 
@@ -254,6 +284,7 @@ export class DispatchCanvasController {
   }
 
   renderStage2Fleet(fleetCanvas) {
+    const isZh = this.lang === "zh";
     const { ctx, w, h } = setupHiDPICanvas(fleetCanvas);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
@@ -271,11 +302,13 @@ export class DispatchCanvasController {
     const xOf = (hr) => pad.left + ((hr - tMin) / (tMax - tMin)) * pw;
     const yOf = (n) => pad.top + ((maxFleet - n) / maxFleet) * ph;
 
-    ctx.font = "700 13px -apple-system, Inter, sans-serif";
+    ctx.font = '700 13px -apple-system, "Inter", "PingFang SC", "Noto Sans SC", sans-serif';
     ctx.fillStyle = "#334155";
     ctx.textAlign = "left";
     ctx.fillText(
-      "Active In-Service Trains (Base Plan vs. Live Hot-Splice · Overnight 5 → 5)",
+      isZh
+        ? "在线运用车数对比（灰虚线：原计划 · 实线：调整后方案 · 日终两端收车数平衡）"
+        : "Active In-Service Trains (Dashed: Original Plan · Solid: Updated Schedule · Balanced Overnight Stock)",
       pad.left,
       10
     );
@@ -295,7 +328,6 @@ export class DispatchCanvasController {
       ctx.fillText(`${val}`, pad.left - 8, y + 3);
     });
 
-    // Base fleet dashed
     ctx.save();
     ctx.strokeStyle = "#94a3b8";
     ctx.lineWidth = 1.6;
@@ -310,7 +342,6 @@ export class DispatchCanvasController {
     ctx.stroke();
     ctx.restore();
 
-    // Active amended curve
     const activeArr = this.s2Mode === "surge" ? fs.surge : fs.ext;
     const activeColor = this.s2Mode === "surge" ? "#059669" : "#d97706";
     ctx.save();
@@ -364,7 +395,6 @@ export class DispatchCanvasController {
     const yOf = (staIdx) =>
       pad.top + ((this.totalKm - this.stations[staIdx].km) / this.totalKm) * ph;
 
-    // Station grid
     ctx.font = "600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.textBaseline = "middle";
     this.stations.forEach((st, idx) => {
@@ -382,7 +412,6 @@ export class DispatchCanvasController {
       ctx.fillText(st.code, pad.left - 8, y);
     });
 
-    // Time ticks
     const stepS = span <= 9000 ? 900 : span <= 22000 ? 1800 : 3600;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
@@ -495,7 +524,7 @@ export class DispatchCanvasController {
   }
 
   // --------------------------------------------------------------------------
-  // Crosshair Hover Tooltips (Clean Light Cards)
+  // Localized Hover Tooltips (EN / 中文)
   // --------------------------------------------------------------------------
   bindStage2Hover() {
     const canvas = document.getElementById("canvas-stage2");
@@ -514,18 +543,35 @@ export class DispatchCanvasController {
         return;
       }
       this.renderStage2(hit.id);
+      const isZh = this.lang === "zh";
       const stateLabel = hit.locked
-        ? '<span style="color:#64748b;font-weight:600">Locked In-Flight</span>'
-        : '<span style="color:#059669;font-weight:700">Hot-Spliced / Active</span>';
-      tip.innerHTML = `
-        <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">Trip ${hit.id} · Pattern ${hit.p}</div>
-        <div>State: ${stateLabel}</div>
-        <div>Direction: ${hit.d === 1 ? "Eastbound (HWS → ZLS)" : "Westbound (ZLS → HWS)"}</div>
-        <div>Span: ${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
+        ? `<span style="color:#64748b;font-weight:600">${isZh ? "已发车锁定" : "Locked Active"}</span>`
+        : `<span style="color:#059669;font-weight:700">${isZh ? "在线调整 / 新增" : "Updated / Added"}</span>`;
+      const dirLabel =
+        hit.d === 1
+          ? isZh
+            ? "上行 (HWS → ZLS)"
+            : "Eastbound (HWS → ZLS)"
+          : isZh
+            ? "下行 (ZLS → HWS)"
+            : "Westbound (ZLS → HWS)";
+
+      tip.innerHTML = isZh
+        ? `
+        <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">车次 ${hit.id} · ${this.patternName(hit.p)}</div>
+        <div>状态：${stateLabel}</div>
+        <div>运行方向：${dirLabel}</div>
+        <div>起止时刻：${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
+      `
+        : `
+        <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">Trip ${hit.id} · ${this.patternName(hit.p)}</div>
+        <div>Status: ${stateLabel}</div>
+        <div>Direction: ${dirLabel}</div>
+        <div>Time: ${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
       `;
       tip.style.display = "block";
-      tip.style.left = `${Math.min(rect.width - 220, Math.max(12, mx + 14))}px`;
-      tip.style.top = `${Math.max(12, my - 72)}px`;
+      tip.style.left = `${Math.min(rect.width - 235, Math.max(12, mx + 14))}px`;
+      tip.style.top = `${Math.max(12, my - 74)}px`;
     });
 
     canvas.addEventListener("mouseleave", () => {
@@ -551,14 +597,22 @@ export class DispatchCanvasController {
         return;
       }
       this.renderStage3(hit.id);
-      tip.innerHTML = `
-        <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">Trip ${hit.id} · Pattern ${hit.p}</div>
-        <div>Assigned Unit: <span style="color:#0284c7;font-weight:600">${hit.v || "Auto-Rotated"}</span></div>
-        <div>Max Siding Hold: ${hit.w} s · Violations: <span style="color:#059669;font-weight:700">0</span></div>
-        <div>Span: ${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
+      const isZh = this.lang === "zh";
+      tip.innerHTML = isZh
+        ? `
+        <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">车次 ${hit.id} · ${this.patternName(hit.p)}</div>
+        <div>担当车底：<span style="color:#0284c7;font-weight:600">${hit.v || "自动接续"}</span></div>
+        <div>越行待避：${hit.w} 秒 · 联锁冲突：<span style="color:#059669;font-weight:700">0</span></div>
+        <div>起止时刻：${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
+      `
+        : `
+        <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">Trip ${hit.id} · ${this.patternName(hit.p)}</div>
+        <div>Trainset: <span style="color:#0284c7;font-weight:600">${hit.v || "Auto-Linked"}</span></div>
+        <div>Siding Hold: ${hit.w} s · Conflicts: <span style="color:#059669;font-weight:700">0</span></div>
+        <div>Time: ${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
       `;
       tip.style.display = "block";
-      tip.style.left = `${Math.min(rect.width - 225, Math.max(12, mx + 14))}px`;
+      tip.style.left = `${Math.min(rect.width - 235, Math.max(12, mx + 14))}px`;
       tip.style.top = `${Math.max(12, my - 76)}px`;
     });
 
