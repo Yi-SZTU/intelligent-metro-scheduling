@@ -10,15 +10,15 @@ export const I18N = {
     navStage2: "02 Live Rescheduling",
     navStage3: "03 Plan Synthesis",
     navStudio: "04 Manual Editing",
-    navArch: "3-Layer Neural Core",
+    navArch: "Hierarchical Core",
 
-    heroEyebrow: "Unified 3-Layer Neural Scheduling Engine",
+    heroEyebrow: "Unified Hierarchical Neural Scheduling Engine",
     heroTitle:
       "Real-Time Dispatch, Live Rescheduling, and Full-Day Timetabling in One System",
     heroSub:
-      "Built on a shared 3-layer neural architecture and a 6.0× high-performance event-driven simulation engine, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.",
+      "Built on a shared hierarchical neural architecture and a 6.0× high-performance event-driven simulation engine, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.",
     heroCtaPrimary: "Explore Capabilities ↓",
-    heroCtaSecondary: "3-Layer Neural Core",
+    heroCtaSecondary: "Hierarchical Neural Core",
 
     heroTab0: "Real-Time Dispatch",
     heroTab1: "Live Rescheduling",
@@ -166,14 +166,14 @@ export const I18N = {
     s4P3Desc:
       "Nudge arrival and departure times by ±5s/15s/60s in the spreadsheet or resolve local headway conflicts automatically.",
 
-    archTag: "05 · Unified Neural Architecture",
+    archTag: "05 · Hierarchical Neural Architecture",
     archTitle:
-      "One 3-Layer Neural Engine Across Dispatch, Rescheduling, and Planning",
+      "One Hierarchical Neural Engine Across Dispatch, Rescheduling, and Planning",
     archSub:
-      "Three pretrained neural layers coordinate fleet size, service routing, and station dwell-time control over one shared high-performance event-driven simulation engine.",
+      "Three hierarchical neural tiers coordinate fleet size, service routing, and station dwell-time control over one shared high-performance event-driven simulation engine.",
     neuralCards: [
       {
-        title: "Layer 1 · Fleet & Headway",
+        title: "Tier 1 · Fleet & Headway",
         sub: "Residual MLP + Value & Cadence Heads",
         color: "var(--sig-amber)",
         items: [
@@ -183,7 +183,7 @@ export const I18N = {
         ],
       },
       {
-        title: "Layer 2 · Service Routing & Turnbacks",
+        title: "Tier 2 · Service Routing & Turnbacks",
         sub: "Graph Policy-Value + Guided Tree Search",
         color: "var(--sig-cyan)",
         items: [
@@ -193,7 +193,7 @@ export const I18N = {
         ],
       },
       {
-        title: "Layer 3 · Pretrained Neural Dwell Control",
+        title: "Tier 3 · Pretrained Neural Dwell Control",
         sub: "Pairwise Attention + Dwell Advantage Curve",
         color: "var(--sig-emerald)",
         items: [
@@ -206,7 +206,7 @@ export const I18N = {
 
     footerTitle: "Intelligent Metro Train Scheduling",
     footerRight:
-      "3-Layer Neural Engine · 6.0× Event-Driven Simulation Engine · Timetable Studio",
+      "Hierarchical Neural Engine · 6.0× Event-Driven Simulation Engine · Timetable Studio",
     footerContactLabel: "Contact:",
   },
 
@@ -217,14 +217,14 @@ export const I18N = {
     navStage2: "02 实时调图",
     navStage3: "03 生成计划运行图",
     navStudio: "04 手动编辑运行图",
-    navArch: "三层神经网络",
+    navArch: "分层协同网络",
 
-    heroEyebrow: "基于三层神经网络的智能行车调度与编图",
+    heroEyebrow: "基于分层协同神经网络的智能行车调度与编图",
     heroTitle: "实时控车、在线调图与全日运行图编制一体化平台",
     heroSub:
-      "依托同一套三层神经网络与 6.0× 高性能事件驱动仿真引擎，覆盖日常与故障实时控车、运行图在线调整、全日计划运行图自动生成及图形化手动编图。",
+      "依托同一套分层协同神经网络与 6.0× 高性能事件驱动仿真引擎，覆盖日常与故障实时控车、运行图在线调整、全日计划运行图自动生成及图形化手动编图。",
     heroCtaPrimary: "查看核心功能 ↓",
-    heroCtaSecondary: "三层神经网络架构",
+    heroCtaSecondary: "分层协同神经网络",
 
     heroTab0: "实时调度",
     heroTab1: "实时调图",
@@ -358,13 +358,13 @@ export const I18N = {
     s4P3Desc:
       "既可在图上直观拉线，也可在表格内按 ±5 秒 / 15 秒 / 60 秒批量调整到发时刻，并支持局部冲突自动疏解。",
 
-    archTag: "05 · 三层神经网络架构",
-    archTitle: "同一套三层神经网络，驱动实时控车、在线调图与全日排图",
+    archTag: "05 · 分层协同神经网络架构",
+    archTitle: "同一套分层协同神经网络，驱动实时控车、在线调图与全日排图",
     archSub:
-      "配车规模、运行交路与预训练停站时间控制三层神经网络协同决策，统一运行在高性能事件驱动仿真引擎之上。",
+      "配车规模、运行交路与预训练停站时间控制三级神经网络协同决策，统一运行在高性能事件驱动仿真引擎之上。",
     neuralCards: [
       {
-        title: "第一层 · 配车与发车间隔网络",
+        title: "第一级 · 配车与发车间隔网络",
         sub: "残差多层感知机 + 运力与间隔评估",
         color: "var(--sig-amber)",
         items: [
@@ -374,7 +374,7 @@ export const I18N = {
         ],
       },
       {
-        title: "第二层 · 运行交路与折返网络",
+        title: "第二级 · 运行交路与折返网络",
         sub: "图策略价值网络 + 蒙特卡洛树搜索",
         color: "var(--sig-cyan)",
         items: [
@@ -384,7 +384,7 @@ export const I18N = {
         ],
       },
       {
-        title: "第三层 · 预训练停站时间控制网络",
+        title: "第三级 · 预训练停站时间控制网络",
         sub: "列车配对注意力网络 + 停站优势评估",
         color: "var(--sig-emerald)",
         items: [
@@ -396,7 +396,7 @@ export const I18N = {
     ],
 
     footerTitle: "智慧地铁列车调度与编图系统",
-    footerRight: "三层协同神经网络 · 6.0× 高性能事件驱动仿真引擎 · Timetable Studio 编图工作台",
+    footerRight: "分层协同神经网络 · 6.0× 高性能事件驱动仿真引擎 · Timetable Studio 编图工作台",
     footerContactLabel: "联系邮箱：",
   },
 };
