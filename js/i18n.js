@@ -39,19 +39,19 @@ export const I18N = {
       {
         badge: "02 / 04",
         caption:
-          "0.36 s live schedule update: locks active trains and adds short-turn loops or evening extensions.",
+          "0.36 s live update: locks active trains to add short-turns or extend service.",
         href: "#stage2",
       },
       {
         badge: "03 / 04",
         caption:
-          "0.39 s full-day timetable generation: 324 express/local trips with no commercial MILP solver.",
+          "0.39 s full-day synthesis: 324 express/local trips with no MILP solver.",
         href: "#stage3",
       },
       {
         badge: "04 / 04",
         caption:
-          "Interactive CAD train diagram editor synchronized with station track and vehicle duty Gantt charts.",
+          "Interactive CAD diagram editor synced with track & vehicle Gantt charts.",
         href: "#studio",
       },
     ],

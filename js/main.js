@@ -117,6 +117,14 @@ function applyLanguage(lang) {
   document.getElementById("lang-en").classList.toggle("active", lang === "en");
   document.getElementById("lang-zh").classList.toggle("active", lang === "zh");
 
+  const archSvg = document.getElementById("arch-3layer-svg");
+  if (archSvg) {
+    archSvg.src =
+      lang === "zh"
+        ? "./assets/arch-3layer-zh.svg"
+        : "./assets/arch-3layer-en.svg";
+  }
+
   const engineSvg = document.getElementById("sim-engine-svg");
   if (engineSvg) {
     engineSvg.src =
