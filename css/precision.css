@@ -299,11 +299,12 @@ img {
 /* Hero Layout — Balanced for Large Crisp Product Carousel */
 .hero-grid {
   display: grid;
-  grid-template-columns: 8.2fr 13.8fr;
+  grid-template-columns: minmax(0, 8.2fr) minmax(0, 13.8fr);
   align-items: stretch;
 }
 
 .hero-left {
+  min-width: 0;
   padding: 46px 38px;
   border-right: 1px solid var(--border-hairline);
   display: flex;
@@ -313,6 +314,7 @@ img {
 }
 
 .hero-right {
+  min-width: 0;
   background: var(--bg-tinted);
   padding: 26px 28px;
   display: flex;
@@ -342,15 +344,17 @@ img {
   flex-direction: column;
   gap: 12px;
   width: 100%;
+  min-width: 0;
 }
 
 .carousel-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
 .carousel-tab {
+  min-width: 0;
   position: relative;
   appearance: none;
   outline: none;
@@ -509,6 +513,7 @@ img {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .carousel-badge {
