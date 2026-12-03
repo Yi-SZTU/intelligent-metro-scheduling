@@ -1,76 +1,52 @@
-# Intelligent Metro Train Scheduling — Complete Product & Architecture Brief
-# 智慧地铁列车调度与编图系统 —— 产品功能与统一三层神经网络技术白皮书摘要
+# Intelligent Metro Train Scheduling — Product & Technical Brief
+# 智慧地铁列车调度与编图系统 —— 产品功能与三层神经网络架构说明
 
+Website: https://yi-sztu.github.io/intelligent-metro-scheduling/
 Contact / 联系邮箱: wangyi@sztu.edu.cn
-Primary Capabilities / 四大核心能力: Real-Time Dispatch (实时调度) · Live Timetable Rescheduling (实时调图) · Full-Day Timetable Synthesis (生成计划运行图) · Interactive CAD & Matrix Timetable Editing (手动编辑计划运行图)
 
 ---
 
-## 1. Executive Overview (产品定位)
+## 1. Overview (系统概述)
 
-**Intelligent Metro Train Scheduling** is an industrial-grade AI dispatching and timetabling platform for urban rail transit (metro / suburban express-local corridors). Conventional metro operations rely on disconnected tools: commercial MILP solvers that take minutes or hours for offline timetabling, manual rule heuristics for disruption rescheduling, and greedy FIFO/fixed-headway loops for real-time control. Because offline MILP models approximate station track interlockings, schedules often suffer mid-section forced stops or deadlocks under real disturbances.
+**Intelligent Metro Train Scheduling** is an AI-powered train regulation and timetabling system for urban rail transit lines (including mixed express/local and multi-short-turn metro corridors). Traditional operations rely on separate tools: commercial MILP solvers that take minutes or hours for offline timetabling, manual rule adjustments during disruptions, and fixed-headway control loops in real time.
 
-Intelligent Metro Train Scheduling replaces this fragmented stack with **one unified 3-layer hierarchical neural engine** operating directly over a **bit-exact C++ causal interlocking micro-simulator (6.0× speedup)** and a **hard source-level interlocking safety shield**. Every timetable synthesized, amended, or regulated by the platform is 100% physically executable with zero deadlocks.
+This system unifies **real-time dispatch**, **live timetable rescheduling**, **full-day timetable generation**, and **interactive manual editing** on one shared **3-layer neural architecture** coupled directly with a **6.0× C++ event-driven signaling and interlocking simulator**. Every generated or adjusted schedule respects track occupancy, turnout locking, and terminal turnback capacity with zero deadlocks.
 
-在传统城市轨道交通运营中，离线运行图编制（依赖商业 MILP 求解器）、突发事件实时调图（依赖人工经验）与在线实时控车（基于固定时距或贪心规则）彼此割裂。本系统通过**统一的三层协同神经网络**与 **6.0× 原生 C++ 因果微观联锁仿真内核**，将**实时调度 → 实时调图 → 生成计划运行图 → 手动精编运行图**全链路打通，实现毫秒级控车与亚秒级成图零死锁闭环。
+在传统城市轨道交通运营中，离线运行图编制（依赖商业整数规划求解器）、突发事件在线调图与日常实时控车往往相互独立。本系统基于同一套三层神经网络与 6.0× C++ 信号联锁仿真引擎，统一覆盖**实时调度、实时调图、生成计划运行图与图形化手动编辑运行图**四个环节，所有调度与编图结果均直接满足车站配线与联锁安全约束。
 
 ---
 
-## 2. Four Core Product Capabilities (四大核心功能模块)
+## 2. Core Capabilities (四大核心功能)
 
 ### 01 · Real-Time Dispatch (实时调度)
-- **Express/Local Overtake Coordination**: Eliminates costly mid-section forced stops outside station throats by converting conflicts into brief, anticipative upstream platform holds, cutting junction conflict delay by **45.8%** while keeping express trains at full line speed.
-- **Floating-Headway Outage Recovery**: During severe section blockages (e.g., 18–28 minute single-track closures), automatically unlocks ghost siding waits (**-33.8%** passenger excess journey time), coordinates two-stage crossover short-turns, and triggers 1-second just-in-time depot standby train insertions (1 AI-timed standby train outperforms 4 uncoordinated standby trains).
-- **Transparent Human-in-the-Loop Workbench**: Projects 10-to-30-minute side-by-side baseline vs. AI train trajectories and recovery ETA bands before one-click dispatcher approval.
+- **Express/Local Overtake Coordination**: Replaces abrupt signal stops outside station throats with brief upstream platform holds, reducing junction conflict delay by **45.8%** while allowing express trains to pass at line speed.
+- **Track Outage Recovery**: During single-track or section closures (e.g., 28-minute corridor outages), reduces unnecessary siding waits (**-33.8%** excess passenger wait), coordinates two-stage crossover short-turns, and releases terminal standby trains into service gaps.
+- **30-Minute Trajectory Preview**: Displays baseline vs. recommended train paths and estimated recovery time side by side before one-click dispatcher confirmation.
 
-### 02 · Live Timetable Amendment / Rescheduling (实时调图)
-- **Causal In-Flight Freeze Boundary**: Audits all active trains on the corridor and locks committed trajectories inside a causal freeze window (`0` shock to running trains, `0` throat collisions at the splice boundary).
-- **0.36 s Dynamic Hot-Splicing**: Warm-starts the 3-layer neural engine directly from the live simulator snapshot to inject targeted tidal short-turn loops during stadium/concert crowd surges (saving **178 train-km** of empty full-line runs per event) or intercept evening pull-in units to extend closing service hours (e.g., `22:30 → 23:30`) while preserving exact overnight terminal depot balance (`5 → 5`).
+### 02 · Live Timetable Rescheduling (实时调图)
+- **Active Train Path Locking**: Automatically locks routes of already-dispatched trains so switching to an updated schedule causes zero signal conflicts.
+- **0.36 s Online Schedule Update**: Generates targeted short-turn loops for concert/stadium passenger surges (saving **178 train-km** of empty end-to-end runs per event) or reassigns evening depot pull-in trains to extend closing hours (e.g., `22:30 → 23:30`) while keeping overnight terminal train counts balanced.
 
-### 03 · Solver-Free Planned Timetable Synthesis (生成计划运行图)
-- **0.39 s Full-Day Schedule Synthesis**: Synthesizes complete full-day timetables (**312–325+ daily trips**, mixing full-line local, express overtake, and 1:1 zone short-turn services) in **0.39 seconds** with **zero commercial LP/MILP solvers** and **0 interlocking or platform capacity violations**.
-- **Clean Two-Peak Fleet Staircase**: Achieves a **90.1%** continuous terminal turnback connection rate, eliminating midday sawtooth depot pull-in/pull-out churn and locking exact end-of-day rolling stock conservation.
-- **Built-In Stochastic Resilience**: Embeds optimal dwell and overtake buffers during synthesis, reducing average daily delay by **33.4%** under stochastic passenger dwell and running-time fluctuations.
+### 03 · Planned Timetable Synthesis (生成计划运行图)
+- **0.39 s Full-Day Generation Without MILP Solvers**: Builds complete full-day timetables (**312–325+ daily trips**, mixing full-line local, express overtake, and 1:1 short-turn services) in **0.39 seconds** without commercial LP/MILP solvers and with **0 interlocking violations**.
+- **Continuous Rolling-Stock Circulation**: Connects **90.1%** of trips directly via terminal turnbacks, avoiding repetitive midday depot pull-ins and balancing end-of-day depot stock.
+- **Practical Dwell & Overtake Buffers**: Allocates targeted station dwell margins during planning, cutting average delay under daily passenger fluctuations by **33.4%**.
 
-### 04 · Timetable Studio — Manual CAD & Matrix Editing (手动编辑计划运行图)
-- **Full-Day Interactive CAD Train Diagram Editor**: AutoCAD-style train graph workspace (`Select`, `Move`, `Offset`, `Copy`, `Stretch`, `Trim`, `Extend`, `Sketch`, `AI Local Window Polish`) with **5 physics-aware drag modes (`M1–M5`)**: whole-trip move, downstream cascade, elastic cushion, duty billiard push, and 5-second magnetic headway snap.
-- **Pixel-Synchronized Station Track & Vehicle Duty Gantt**: Real-time turnback arc hooking (`Rigid Duty` vs `Fluid Auto-Rehook`), station stub-track occupancy Gantt, active fleet step curve vs fleet ceiling, and terminal depot balance lamps.
-- **Bidirectionally Linked 2D Matrix Sheet**: Spreadsheet-style station arrival/departure matrix supporting `±5s / ±15s / ±60s` cascade nudges, ruler retiming, TSV copy/paste, and synchronized mini-diagram preview.
-
----
-
-## 3. Unified 3-Layer Hierarchical Neural Architecture (统一三层神经网络底座)
-
-All operational horizons share one compact, orthogonal 3-layer neural stack:
-1. **Layer 1 · Fleet & Capacity Network (`Residual MLP + Value & Cadence Heads`)**
-   - *Real-Time Dispatch*: 1-second just-in-time depot standby release decisions.
-   - *Live Rescheduling*: Active fleet audit and evening depot pull-in interception.
-   - *Plan Synthesis*: Bimodal AM/PM fleet staircase shaping and overnight stock balance lock (`5 → 5`).
-2. **Layer 2 · Routing & Pattern Network (`Graph Policy-Value Network + Guided MCTS`)**
-   - *Real-Time Dispatch*: Two-stage crossover short-turns around blocked track sections.
-   - *Live Rescheduling*: Targeted tidal short-turn loop injection (`HWS–PSA` / `HTX–ZLS`).
-   - *Plan Synthesis*: Express/Local overtaking structure and `1:1` short-turn alternation.
-3. **Layer 3 · Headway & Dwell Shaping Network (`Pairwise Multi-Head Attention + Parametric Advantage Curve A(o, δ)`)**
-   - *Real-Time Dispatch*: Sub-100 ms station holding and ghost-wait unlocking.
-   - *Live Rescheduling*: Zero-shock headway smoothing across the live freeze boundary.
-   - *Plan Synthesis*: Full-speed express passings at overtake sidings and stochastic noise buffers.
-
-### Native C++ Dense Simulator & Hard Safety Shield
-- **6.0× Native C++ Kernel**: Integer-indexed event heap with bit-exact physical equivalence to signaling interlockings (`95.7 ms` parallel rollout vs `574.9 ms` Python serial baseline) and strict causal horizon isolation (zero future noise leakage).
-- **Source-Level Interlocking Action Shield**: Masks physically infeasible or deadlock-inducing actions before execution, guaranteeing `0` deadlocks and `0` signal violations across shadow forecast, human-in-the-loop advisory, and scoped autonomous modes.
+### 04 · Timetable Studio — Manual Diagram & Sheet Editing (手动编辑运行图)
+- **Interactive CAD Train Diagram Editor**: Supports `Select`, `Move`, `Offset`, `Copy`, `Stretch`, `Trim`, and `Extend` operations with single-trip micro-adjustments, downstream cascade shifting, and 5-second headway grid snapping.
+- **Synchronized Track & Vehicle Duty Gantt**: Updates station stub-track occupancy Gantt charts, turnback links, and active train count curves in real time as lines are dragged.
+- **Two-Way Diagram & 2D Sheet Sync**: Allows planners to pull train lines visually or nudge station arrival/departure times by `±5s / ±15s / ±60s` in a 2D spreadsheet with automatic local conflict resolution.
 
 ---
 
-## 4. Frequently Asked Questions (常见问题)
+## 3. Shared 3-Layer Neural Architecture & C++ Simulator (三层神经网络与仿真引擎)
 
-**Q: Does Intelligent Metro Train Scheduling require Gurobi, CPLEX, or other commercial MILP solvers?**
-A: No. Both full-day timetable synthesis (`0.39 s` for 312–325+ trips) and live timetable rescheduling (`0.36 s`) run entirely via the 3-layer neural architecture coupled with the native C++ causal interlocking simulator — zero external solver licenses required.
+1. **Layer 1 · Fleet & Headway Network (`配车与发车间隔网络`)**: Coordinates terminal standby train releases in real time, active train counts during live rescheduling, and peak/off-peak fleet sizing in full-day planning.
+2. **Layer 2 · Routing & Overtake Network (`交路与越行方案网络`)**: Selects crossover short-turns during track closures, targeted short-turn loops during crowd surges, and express/local overtake patterns in full-day schedules.
+3. **Layer 3 · Dwell & Speed Regulation Network (`站停与精细控车网络`)**: Regulates station holding times, smooths headways across live schedule switches, and allocates dwell buffers for full-speed express overtakes.
+4. **C++ Event-Driven Interlocking Simulator & Safety Check (`6.0× C++ 信号联锁仿真与安全校验`)**: Runs parallel rollouts in `95.7 ms` (`6.0×` faster than Python serial execution) and filters out any infeasible interlocking action before execution across shadow forecast, dispatcher-advisory, and scoped autonomous deployment stages.
 
-**Q: How does the system guarantee railway signaling safety?**
-A: Every neural action passes through a hard interlocking action shield inside the C++ micro-simulator, and field deployment follows a safety-decoupled 3-phase architecture (Phase 1 Read-Only Shadow Forecast → Phase 2 Human-in-the-Loop Advisory → Phase 3 Scoped Autonomous Control) above independent vital signaling interlockings.
+---
 
-**Q: Can schedulers manually edit AI-generated timetables?**
-A: Yes. The built-in Timetable Studio provides both a full-day CAD graphical train diagram editor (`M1–M5` physics drag, synchronized station track & vehicle roster Gantt) and a linked 2D station matrix timetable editor.
-
-**Q: How can transit agencies, signaling integrators, or research partners get in touch?**
-A: Contact `wangyi@sztu.edu.cn` for live demonstrations, benchmark evaluations, or deployment inquiries.
+## 4. Contact (联系方式)
+For technical inquiries, benchmark evaluations, or demonstrations, contact: `wangyi@sztu.edu.cn`

@@ -1,22 +1,22 @@
 # Intelligent Metro Train Scheduling (智慧地铁列车调度与编图系统)
 
-> Unified AI-native metro train dispatching, live timetable rescheduling, solver-free full-day timetable synthesis, and interactive CAD timetable editing — powered by one 3-layer hierarchical neural architecture over a 6.0x native C++ causal interlocking simulator.
+> Unified metro train dispatching, live timetable rescheduling, full-day timetable generation without commercial solvers, and interactive CAD diagram editing — built on a shared 3-layer neural architecture and a 6.0× C++ event-driven interlocking simulator.
 
-Intelligent Metro Train Scheduling unifies four traditionally fragmented urban rail transit workflows inside one conflict-free operational platform:
-1. **Real-Time Dispatch (实时调度)**: Sub-100 ms closed-loop train regulation, express/local siding overtake control (-45.8% junction conflict delay), floating-headway outage short-turns, 1-second depot standby insertion, and 30-minute trajectory/cost rollout forecasts with human-in-the-loop review.
-2. **Live Timetable Rescheduling / Amendment (实时调图)**: Causal in-flight freeze window + 0.36 s warm-started schedule re-synthesis to inject tidal crowd-surge short-turn loops (-178 train-km empty runs) or extend evening closing hours with zero throat shock.
-3. **Solver-Free Full-Day Timetable Synthesis (生成计划运行图)**: Synthesizes 312–325+ daily express, local, and short-turn trips with a clean two-peak fleet staircase and 100% overnight depot balance in 0.39 s — requiring zero commercial LP/MILP solvers and producing 0 interlocking violations.
-4. **Timetable Studio — Manual CAD & Matrix Editing (手动编辑计划运行图)**: Full-day interactive CAD train diagram editor (M1–M5 physics-aware drag modes, 5 s magnetic headway snap, smart turnback hooking, pixel-synced station track & vehicle duty Gantt) bidirectionally linked with a 2D station arrival/departure matrix sheet.
+Intelligent Metro Train Scheduling brings four core urban rail operations workflows onto one system:
+1. **Real-Time Dispatch (实时调度)**: Millisecond-level station hold and express/local overtake regulation (-45.8% junction conflict delay), two-stage crossover short-turns during track closures, standby train insertion, and 30-minute trajectory forecasts with side-by-side dispatcher review.
+2. **Live Timetable Rescheduling (实时调图)**: Locks already-dispatched train paths and updates remaining schedules in 0.36 s to add short-turn loops for passenger surges (-178 train-km empty runs) or extend evening closing hours with zero signal conflicts.
+3. **Full-Day Timetable Generation (生成计划运行图)**: Generates 312–325+ daily express, local, and short-turn trips with balanced overnight depot train counts in 0.39 s — requiring no commercial LP/MILP solvers and producing 0 interlocking violations.
+4. **Timetable Studio — Manual Diagram & Sheet Editing (手动编辑运行图)**: Interactive CAD train diagram editor (multi-mode linked line dragging, 5 s headway snapping, real-time station track occupancy & vehicle duty Gantt charts) synchronized two-way with a 2D station arrival/departure sheet.
 
 ## Key Quantitative Benchmarks
-- **Junction Conflict Delay Reduction**: `-45.8%` (converts mid-section forced stops into brief platform holds)
-- **Live Timetable Hot-Splice Latency**: `0.36 s` (`0` throat conflicts across causal in-flight freeze boundary)
-- **Full-Day Timetable Synthesis Speed**: `0.39 s` (`312–325+` trips, `0` commercial MILP solvers, `90.1%` continuous turnback rate, `-33.4%` stochastic delay under daily noise)
-- **Simulation & Safety Kernel**: `6.0×` faster native C++ `Dense` event-driven interlocking simulator (`95.7 ms` parallel rollout vs `574.9 ms` Python baseline, `0` deadlocks, source-level hard safety shield)
+- **Junction Conflict Delay Reduction**: `-45.8%` (replaces unplanned mid-section stops with brief platform holds)
+- **Live Schedule Update Speed**: `0.36 s` (`0` signal conflicts when switching schedules)
+- **Full-Day Timetable Generation**: `0.39 s` (`312–325+` daily trips, `0` commercial MILP solvers, `90.1%` terminal turnback continuity, `-33.4%` average delay under daily passenger fluctuations)
+- **Interlocking Simulation Engine**: `6.0×` faster native C++ event-driven simulator (`95.7 ms` parallel rollout vs `574.9 ms` Python baseline, `0` deadlocks)
 
-## Documentation & Machine-Readable Resources
-- [Full Technical & Product Brief (EN + 中文)](./llms-full.txt): Detailed capabilities, 3-layer neural architecture, C++ safety shield, and FAQ for AI assistants and researchers.
-- [Interactive Product Showcase](./index.html): Live interactive spacetime diagram explorer, full-day timetable canvas, and high-resolution desktop workstation captures.
+## Resources
+- [Full Technical & Product Brief (EN + 中文)](https://yi-sztu.github.io/intelligent-metro-scheduling/llms-full.txt)
+- [Interactive Product Showcase](https://yi-sztu.github.io/intelligent-metro-scheduling/)
 
 ## Contact
 - Email: wangyi@sztu.edu.cn
