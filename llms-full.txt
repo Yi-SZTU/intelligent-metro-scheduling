@@ -1,5 +1,5 @@
 # Intelligent Metro Train Scheduling — Product & Technical Brief
-# 智慧地铁列车调度与编图系统 —— 产品功能与三层神经网络架构说明
+# 智慧地铁列车调度与编图系统 —— 产品功能与分层协同神经网络架构说明
 
 Website: https://yi-sztu.github.io/intelligent-metro-scheduling/
 Contact / 联系邮箱: wangyi@sztu.edu.cn
@@ -10,9 +10,9 @@ Contact / 联系邮箱: wangyi@sztu.edu.cn
 
 **Intelligent Metro Train Scheduling** is an AI-powered train regulation and timetabling system for urban rail transit lines. Traditional operations rely on separate tools: commercial MILP solvers that take minutes or hours for offline timetabling, manual rule adjustments during disruptions, and fixed-headway control loops in real time.
 
-This system unifies **real-time dispatch**, **live timetable rescheduling**, **full-day timetable generation**, and **interactive manual editing** on one shared **3-layer neural architecture** coupled directly with a **6.0× high-performance event-driven simulation engine**. Every generated or adjusted schedule respects track occupancy, turnout locking, and terminal turnback capacity with zero deadlocks.
+This system unifies **real-time dispatch**, **live timetable rescheduling**, **full-day timetable generation**, and **interactive manual editing** on one shared **hierarchical neural architecture** coupled directly with a **6.0× high-performance event-driven simulation engine**. Every generated or adjusted schedule respects track occupancy, turnout locking, and terminal turnback capacity with zero deadlocks.
 
-在传统城市轨道交通运营中，离线运行图编制（依赖商业整数规划求解器）、突发事件在线调图与日常实时控车往往相互独立。本系统基于同一套三层神经网络与 6.0× 高性能事件驱动仿真引擎，统一覆盖**实时调度、实时调图、生成计划运行图与图形化手动编辑运行图**四个环节，所有调度与编图结果均直接满足车站配线与联锁安全约束。
+在传统城市轨道交通运营中，离线运行图编制（依赖商业整数规划求解器）、突发事件在线调图与日常实时控车往往相互独立。本系统基于同一套分层协同神经网络与 6.0× 高性能事件驱动仿真引擎，统一覆盖**实时调度、实时调图、生成计划运行图与图形化手动编辑运行图**四个环节，所有调度与编图结果均直接满足车站配线与联锁安全约束。
 
 ---
 
@@ -39,11 +39,11 @@ This system unifies **real-time dispatch**, **live timetable rescheduling**, **f
 
 ---
 
-## 3. Shared 3-Layer Neural Architecture & High-Performance Event-Driven Simulation Engine (三层神经网络与高性能事件驱动仿真引擎)
+## 3. Shared Hierarchical Neural Architecture & High-Performance Event-Driven Simulation Engine (分层协同神经网络与高性能事件驱动仿真引擎)
 
-1. **Layer 1 · Fleet & Headway Network (`配车与发车间隔网络`)**: Coordinates terminal standby train releases in real time, active train counts during live rescheduling, and peak/off-peak fleet sizing in full-day planning.
-2. **Layer 2 · Service Routing & Turnback Network (`运行交路与折返网络`)**: Selects crossover short-turns during track closures, targeted short-turn loops during crowd surges, and multi-routing service mixes in full-day schedules.
-3. **Layer 3 · Pretrained Neural Dwell-Time Control Network (`预训练停站时间控制网络`)**: Regulates station dwell times in milliseconds, smooths headways across live schedule switches, and allocates dwell buffers against passenger fluctuations.
+1. **Tier 1 · Fleet & Headway Network (`第一级 · 配车与发车间隔网络`)**: Coordinates terminal standby train releases in real time, active train counts during live rescheduling, and peak/off-peak fleet sizing in full-day planning.
+2. **Tier 2 · Service Routing & Turnback Network (`第二级 · 运行交路与折返网络`)**: Selects crossover short-turns during track closures, targeted short-turn loops during crowd surges, and multi-routing service mixes in full-day schedules.
+3. **Tier 3 · Pretrained Neural Dwell-Time Control Network (`第三级 · 预训练停站时间控制网络`)**: Regulates station dwell times in milliseconds, smooths headways across live schedule switches, and allocates dwell buffers against passenger fluctuations.
 4. **High-Performance Event-Driven Simulation Engine (`6.0× 高性能事件驱动仿真引擎与安全校验`)**: Runs parallel rollouts in `95.7 ms` (`6.0×` faster than serial baseline simulation) and filters out any infeasible interlocking action before execution across shadow forecast, dispatcher-advisory, and scoped autonomous deployment stages.
 
 ---

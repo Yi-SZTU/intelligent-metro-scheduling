@@ -2,9 +2,9 @@
 
 **Live Product Showcase / 在线产品演示主页:** **[https://yi-sztu.github.io/intelligent-metro-scheduling/](https://yi-sztu.github.io/intelligent-metro-scheduling/)**
 
-Built on a shared **3-Layer Neural Architecture** and a **6.0× High-Performance Event-Driven Simulation Engine**, **Intelligent Metro Train Scheduling** brings real-time train regulation, online schedule rescheduling, full-day timetable synthesis, and interactive CAD diagram editing into one unified urban rail system.
+Built on a shared **Hierarchical Neural Architecture** and a **6.0× High-Performance Event-Driven Simulation Engine**, **Intelligent Metro Train Scheduling** brings real-time train regulation, online schedule rescheduling, full-day timetable synthesis, and interactive CAD diagram editing into one unified urban rail system.
 
-依托同一套**三层协同神经网络**与 **6.0× 高性能事件驱动仿真引擎**，本系统将地铁日常与故障**实时调度**、突发事件**实时调图**、无商业求解器依赖的**全日计划运行图自动生成**以及图形化**手动编辑运行图**整合于同一工作台，所有调度与编图方案均直接满足车站配线、道岔锁闭与折返能力约束。
+依托同一套**分层协同神经网络**与 **6.0× 高性能事件驱动仿真引擎**，本系统将地铁日常与故障**实时调度**、突发事件**实时调图**、无商业求解器依赖的**全日计划运行图自动生成**以及图形化**手动编辑运行图**整合于同一工作台，所有调度与编图方案均直接满足车站配线、道岔锁闭与折返能力约束。
 
 [![Intelligent Metro Train Scheduling — Real-Time Dispatch Overview](./assets/hero-01-dispatch.webp)](https://yi-sztu.github.io/intelligent-metro-scheduling/)
 
@@ -45,9 +45,9 @@ Built on a shared **3-Layer Neural Architecture** and a **6.0× High-Performance
 
 ---
 
-## Unified 3-Layer Neural Architecture · 统一三层神经网络架构
+## Unified Hierarchical Neural Architecture · 统一分层协同神经网络架构
 
-![Unified 3-Layer Neural Architecture](./assets/arch-3layer-en.svg)
+![Unified Hierarchical Neural Architecture](./assets/arch-3layer-en.svg)
 
 ![High-Performance Event-Driven Simulation Engine](./assets/simulation-engine-en.svg)
 
