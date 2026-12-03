@@ -640,6 +640,67 @@ img {
   border-color: var(--border-strong);
 }
 
+/* Section-Level 4-Column Metrics Strip & 2x2 Feature Grid */
+.stage-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  background: #ffffff;
+  margin-top: 22px;
+  overflow: hidden;
+}
+
+.stage-metric-cell {
+  padding: 20px 24px;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.stage-metric-cell:last-child {
+  border-right: none;
+}
+
+.stage-metric-val {
+  font-size: clamp(23px, 2.2vw, 31px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 5px;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+.stage-metric-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+@media (max-width: 900px) {
+  .stage-metrics-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stage-metric-cell:nth-child(2) {
+    border-right: none;
+  }
+  .stage-metric-cell:nth-child(1),
+  .stage-metric-cell:nth-child(2) {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+}
+
+.pillar-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+@media (max-width: 820px) {
+  .pillar-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 3-Pillar Highlight Row */
 .pillar-grid {
   display: grid;
@@ -694,6 +755,18 @@ img {
 
 .feature-card.emerald {
   border-left-color: var(--sig-emerald);
+}
+
+.feature-card.amber {
+  border-left-color: var(--sig-amber);
+}
+
+.section-band-tinted .feature-card {
+  background: #ffffff;
+}
+
+.section-band-tinted .feature-badge-pill {
+  background: var(--bg-tinted);
 }
 
 .feature-badge-pill {
