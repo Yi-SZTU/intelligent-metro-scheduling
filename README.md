@@ -13,9 +13,11 @@ Built on a shared **3-Layer Neural Architecture** and a **6.0× High-Performance
 ## Core Capabilities · 四大核心功能
 
 ### 01 · Real-Time Dispatch (`实时调度`)
-- **Express/Local Overtake Coordination (`快慢车越行协调`)**: Replaces unplanned signal stops outside station throats with brief upstream platform holds (`-45.8%` junction conflict delay) so express trains pass at line speed.
-- **Track Outage Recovery (`区间中断恢复`)**: Coordinates two-stage crossover short-turns, cuts unnecessary siding waits (`-33.8%` excess passenger wait), and releases terminal standby trains into service gaps.
-- **30-Minute Trajectory Preview (`30 分钟运行线预测`)**: Displays baseline vs. recommended train paths and estimated recovery time side by side before one-click dispatcher confirmation.
+- **Millisecond Online Decision (`4.7 ms` 单步实时响应)**: Evaluates single-step neural dispatch actions in `4.7 ms` and 30-minute parallel trajectory rollouts in `95.7 ms` for side-by-side dispatcher confirmation.
+- **Adaptive Dispatch Objective (`轻重扰动自适应调度目标`)**: Preserves strict timetable punctuality (`0.0 s` extra schedule drift) during routine minor delays, and switches automatically to even-headway capacity recovery during severe track blockages.
+- **Express/Local Overtake & Outage Recovery (`快慢车越行与断道恢复`)**: Replaces abrupt throat signal stops with brief upstream platform holds (`-45.8%` junction conflict delay), unlocks empty siding waits (`-33.8%` excess wait), and coordinates crossover short-turns with standby train releases.
+
+![Adaptive Dispatch Objective](./assets/adaptive-objective-en.svg)
 
 ### 02 · Live Timetable Rescheduling (`实时调图`)
 - **Active Train Path Locking (`已发车次路径自动锁定`)**: Freezes routes of already-dispatched trains so switching to an updated schedule introduces **0 signal conflicts**.

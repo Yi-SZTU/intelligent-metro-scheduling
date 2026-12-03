@@ -19,9 +19,10 @@ This system unifies **real-time dispatch**, **live timetable rescheduling**, **f
 ## 2. Core Capabilities (四大核心功能)
 
 ### 01 · Real-Time Dispatch (实时调度)
+- **4.7 ms Real-Time Latency & 30-Min Trajectory Preview**: Computes single-step neural dispatch actions in **4.7 ms** and 30-minute parallel trajectory rollouts in **95.7 ms**, displaying baseline vs. recommended train paths side by side for one-click dispatcher confirmation.
+- **Adaptive Dispatch Objective (轻重扰动自适应调度目标)**: Automatically preserves strict timetable punctuality (**0.0 s** extra schedule drift, **0%** false triggers) during routine minor delays, and switches to even-headway & capacity recovery during severe blockages or multi-train delay cascades.
 - **Express/Local Overtake Coordination**: Replaces abrupt signal stops outside station throats with brief upstream platform holds, reducing junction conflict delay by **45.8%** while allowing express trains to pass at line speed.
-- **Track Outage Recovery**: During single-track or section closures (e.g., 28-minute corridor outages), reduces unnecessary siding waits (**-33.8%** excess passenger wait), coordinates two-stage crossover short-turns, and releases terminal standby trains into service gaps.
-- **30-Minute Trajectory Preview**: Displays baseline vs. recommended train paths and estimated recovery time side by side before one-click dispatcher confirmation.
+- **Track Outage Recovery**: During single-track or section closures (e.g., 28-minute corridor outages), reduces unnecessary siding waits (**-33.8%** excess wait), coordinates two-stage crossover short-turns, and releases terminal standby trains into service gaps.
 
 ### 02 · Live Timetable Rescheduling (实时调图)
 - **Active Train Path Locking**: Automatically locks routes of already-dispatched trains so switching to an updated schedule causes zero signal conflicts.

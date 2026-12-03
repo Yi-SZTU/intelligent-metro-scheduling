@@ -291,22 +291,60 @@
         <span class="zoom-pill">⤢ <span data-i18n="zoomHint">Click to enlarge</span></span>
       </div>
 
-      <div class="pillar-grid">
-        <div class="pillar-card emerald">
-          <div class="pillar-stat mono" data-i18n="s1P1Stat">-45.8%</div>
+      <!-- 4-Column Real-Time & Operational Metrics Strip -->
+      <div class="stage-metrics-bar">
+        <div class="stage-metric-cell">
+          <div class="stage-metric-val mono" style="color: var(--sig-emerald);" data-i18n="s1M1Val">4.7 ms</div>
+          <div class="stage-metric-label" data-i18n="s1M1Label">Single-Step Dispatch Latency</div>
+        </div>
+        <div class="stage-metric-cell">
+          <div class="stage-metric-val mono" style="color: var(--sig-cyan);" data-i18n="s1M2Val">-45.8%</div>
+          <div class="stage-metric-label" data-i18n="s1M2Label">Junction Conflict Delay</div>
+        </div>
+        <div class="stage-metric-cell">
+          <div class="stage-metric-val mono" style="color: var(--sig-amber);" data-i18n="s1M3Val">-33.8%</div>
+          <div class="stage-metric-label" data-i18n="s1M3Label">Outage Excess Siding Wait</div>
+        </div>
+        <div class="stage-metric-cell">
+          <div class="stage-metric-val mono" data-i18n="s1M4Val">30 min</div>
+          <div class="stage-metric-label" data-i18n="s1M4Label">Online Trajectory Preview</div>
+        </div>
+      </div>
+
+      <!-- 4 Core Real-Time Dispatch Features -->
+      <div class="pillar-grid-2x2">
+        <div class="feature-card emerald">
+          <span class="feature-badge-pill mono" data-i18n="s1P1Badge">01 · Overtake Regulation</span>
           <h3 class="pillar-title" data-i18n="s1P1Title">Avoid Unplanned Mid-Section Stops</h3>
           <p class="pillar-desc" data-i18n="s1P1Desc">Replaces abrupt signal stops outside station throats with brief platform holds so express trains pass at line speed.</p>
         </div>
-        <div class="pillar-card cyan">
-          <div class="pillar-stat mono" data-i18n="s1P2Stat">-33.8%</div>
+        <div class="feature-card cyan">
+          <span class="feature-badge-pill mono" data-i18n="s1P2Badge">02 · Outage Recovery</span>
           <h3 class="pillar-title" data-i18n="s1P2Title">Coordinated Short-Turns &amp; Standby Trains</h3>
           <p class="pillar-desc" data-i18n="s1P2Desc">Cuts unnecessary siding waits during track closures and dispatches terminal standby trains into service gaps.</p>
         </div>
-        <div class="pillar-card amber">
-          <div class="pillar-stat mono" data-i18n="s1P3Stat">30 min</div>
+        <div class="feature-card amber">
+          <span class="feature-badge-pill mono" data-i18n="s1P3Badge">03 · Trajectory Preview</span>
           <h3 class="pillar-title" data-i18n="s1P3Title">Preview Trajectories Before Execution</h3>
-          <p class="pillar-desc" data-i18n="s1P3Desc">Displays baseline vs. recommended train paths and estimated recovery time side by side for one-click confirmation.</p>
+          <p class="pillar-desc" data-i18n="s1P3Desc">Computes baseline vs. recommended train paths in milliseconds (95.7 ms parallel rollout) for one-click confirmation.</p>
         </div>
+        <div class="feature-card">
+          <span class="feature-badge-pill mono" data-i18n="s1P4Badge">04 · Adaptive Objective</span>
+          <h3 class="pillar-title" data-i18n="s1P4Title">Adaptive Dispatch Objective</h3>
+          <p class="pillar-desc" data-i18n="s1P4Desc">Preserves strict timetable punctuality (0.0 s extra drift) during routine minor delays, and switches automatically to even-headway capacity recovery during severe outages.</p>
+        </div>
+      </div>
+
+      <!-- Vector Diagram: Adaptive Dispatch Objective -->
+      <div class="showcase-frame" style="margin-top: 22px;">
+        <img
+          id="s1-adaptive-svg"
+          src="./assets/adaptive-objective-en.svg"
+          alt="Adaptive Dispatch Objective — Punctuality vs. Headway Recovery"
+          class="zoom-trigger"
+          style="width: 100%;"
+        />
+        <span class="zoom-pill">⤢ <span data-i18n="zoomHint">Click to enlarge</span></span>
       </div>
     </div>
   </section>
