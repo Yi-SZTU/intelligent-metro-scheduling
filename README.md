@@ -13,9 +13,9 @@ Built on a shared **3-Layer Neural Architecture** and a **6.0× High-Performance
 ## Core Capabilities · 四大核心功能
 
 ### 01 · Real-Time Dispatch (`实时调度`)
-- **Millisecond Online Decision (`4.7 ms` 单步实时响应)**: Evaluates single-step neural dispatch actions in `4.7 ms` and 30-minute parallel trajectory rollouts in `95.7 ms` for side-by-side dispatcher confirmation.
+- **Pretrained Neural Dwell-Time Control (`预训练神经网络停站时间控制`, `4.7 ms`)**: Adjusts station dwell times in `4.7 ms` per step via a pretrained neural policy, smoothing headways, preventing bunching, and replacing mid-section signal stops with brief platform holds (`-45.8%` junction conflict delay).
 - **Adaptive Dispatch Objective (`轻重扰动自适应调度目标`)**: Preserves strict timetable punctuality (`0.0 s` extra schedule drift) during routine minor delays, and switches automatically to even-headway capacity recovery during severe track blockages.
-- **Express/Local Overtake & Outage Recovery (`快慢车越行与断道恢复`)**: Replaces abrupt throat signal stops with brief upstream platform holds (`-45.8%` junction conflict delay), unlocks empty siding waits (`-33.8%` excess wait), and coordinates crossover short-turns with standby train releases.
+- **Outage Recovery & 30-Min Trajectory Preview (`故障折返与 30 分钟运行线预演`)**: Releases unproductive station waits (`-33.8%` excess wait), coordinates crossover short-turns with terminal standby train releases, and runs `95.7 ms` parallel 30-minute rollouts for one-click dispatcher confirmation.
 
 ![Adaptive Dispatch Objective](./assets/adaptive-objective-en.svg)
 
@@ -24,7 +24,7 @@ Built on a shared **3-Layer Neural Architecture** and a **6.0× High-Performance
 - **0.36 s Online Schedule Update (`0.36 秒在线调图`)**: Adds targeted short-turn loops for concert or stadium passenger surges (`-178 train-km` empty end-to-end runs per event) or reassigns evening depot pull-ins to extend closing hours while keeping overnight terminal train counts balanced.
 
 ### 03 · Planned Timetable Synthesis (`生成计划运行图`)
-- **0.39 s Full-Day Generation (`0.39 秒生成全日运行图`)**: Generates **312–325+ daily trips** (full-line local, express overtake, and 1:1 short-turn services) inside the event-driven interlocking simulator without external LP/MILP solver licenses.
+- **0.39 s Full-Day Generation (`0.39 秒生成全日运行图`)**: Generates **312–325+ daily trips** (full-line and short-turn services) inside the event-driven interlocking simulator without external LP/MILP solver licenses.
 - **Rolling-Stock Circulation & Delay Buffers (`车底接续与抗波动缓冲`)**: Connects **90.1%** of trips directly via terminal turnbacks with balanced end-of-day depot stock, cutting average delay under daily passenger fluctuations by **33.4%**.
 
 ### 04 · Timetable Studio — Manual Editing (`手动编辑运行图`)

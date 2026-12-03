@@ -8,7 +8,7 @@ Contact / 联系邮箱: wangyi@sztu.edu.cn
 
 ## 1. Overview (系统概述)
 
-**Intelligent Metro Train Scheduling** is an AI-powered train regulation and timetabling system for urban rail transit lines (including mixed express/local and multi-short-turn metro corridors). Traditional operations rely on separate tools: commercial MILP solvers that take minutes or hours for offline timetabling, manual rule adjustments during disruptions, and fixed-headway control loops in real time.
+**Intelligent Metro Train Scheduling** is an AI-powered train regulation and timetabling system for urban rail transit lines. Traditional operations rely on separate tools: commercial MILP solvers that take minutes or hours for offline timetabling, manual rule adjustments during disruptions, and fixed-headway control loops in real time.
 
 This system unifies **real-time dispatch**, **live timetable rescheduling**, **full-day timetable generation**, and **interactive manual editing** on one shared **3-layer neural architecture** coupled directly with a **6.0× high-performance event-driven simulation engine**. Every generated or adjusted schedule respects track occupancy, turnout locking, and terminal turnback capacity with zero deadlocks.
 
@@ -19,19 +19,18 @@ This system unifies **real-time dispatch**, **live timetable rescheduling**, **f
 ## 2. Core Capabilities (四大核心功能)
 
 ### 01 · Real-Time Dispatch (实时调度)
-- **4.7 ms Real-Time Latency & 30-Min Trajectory Preview**: Computes single-step neural dispatch actions in **4.7 ms** and 30-minute parallel trajectory rollouts in **95.7 ms**, displaying baseline vs. recommended train paths side by side for one-click dispatcher confirmation.
+- **Pretrained Neural Station Dwell-Time Control (预训练神经网络停站时间控制, 4.7 ms)**: Adjusts station dwell times in **4.7 ms** per step via a pretrained neural policy, smoothing train spacing and replacing abrupt throat signal stops with brief platform holds (**-45.8%** junction conflict delay).
 - **Adaptive Dispatch Objective (轻重扰动自适应调度目标)**: Automatically preserves strict timetable punctuality (**0.0 s** extra schedule drift, **0%** false triggers) during routine minor delays, and switches to even-headway & capacity recovery during severe blockages or multi-train delay cascades.
-- **Express/Local Overtake Coordination**: Replaces abrupt signal stops outside station throats with brief upstream platform holds, reducing junction conflict delay by **45.8%** while allowing express trains to pass at line speed.
-- **Track Outage Recovery**: During single-track or section closures (e.g., 28-minute corridor outages), reduces unnecessary siding waits (**-33.8%** excess wait), coordinates two-stage crossover short-turns, and releases terminal standby trains into service gaps.
+- **Outage Recovery & 30-Min Trajectory Preview**: During section closures (e.g., 28-minute corridor outages), releases unproductive station waits (**-33.8%** excess wait), coordinates two-stage crossover short-turns and terminal standby train insertions, and previews 30-minute trajectories in **95.7 ms** for one-click dispatcher confirmation.
 
 ### 02 · Live Timetable Rescheduling (实时调图)
 - **Active Train Path Locking**: Automatically locks routes of already-dispatched trains so switching to an updated schedule causes zero signal conflicts.
 - **0.36 s Online Schedule Update**: Generates targeted short-turn loops for concert/stadium passenger surges (saving **178 train-km** of empty end-to-end runs per event) or reassigns evening depot pull-in trains to extend closing hours (e.g., `22:30 → 23:30`) while keeping overnight terminal train counts balanced.
 
 ### 03 · Planned Timetable Synthesis (生成计划运行图)
-- **0.39 s Full-Day Generation Without MILP Solvers**: Builds complete full-day timetables (**312–325+ daily trips**, mixing full-line local, express overtake, and 1:1 short-turn services) in **0.39 seconds** without commercial LP/MILP solvers and with **0 interlocking violations**.
+- **0.39 s Full-Day Generation Without MILP Solvers**: Builds complete full-day timetables (**312–325+ daily trips**, covering full-line and short-turn services) in **0.39 seconds** without commercial LP/MILP solvers and with **0 interlocking violations**.
 - **Continuous Rolling-Stock Circulation**: Connects **90.1%** of trips directly via terminal turnbacks, avoiding repetitive midday depot pull-ins and balancing end-of-day depot stock.
-- **Practical Dwell & Overtake Buffers**: Allocates targeted station dwell margins during planning, cutting average delay under daily passenger fluctuations by **33.4%**.
+- **Pretrained Neural Dwell Buffers**: Allocates targeted station dwell margins via a pretrained neural network during planning, cutting average delay under daily passenger fluctuations by **33.4%**.
 
 ### 04 · Timetable Studio — Manual Diagram & Sheet Editing (手动编辑运行图)
 - **Interactive CAD Train Diagram Editor**: Supports `Select`, `Move`, `Offset`, `Copy`, `Stretch`, `Trim`, and `Extend` operations with single-trip micro-adjustments, downstream cascade shifting, and 5-second headway grid snapping.
@@ -43,8 +42,8 @@ This system unifies **real-time dispatch**, **live timetable rescheduling**, **f
 ## 3. Shared 3-Layer Neural Architecture & High-Performance Event-Driven Simulation Engine (三层神经网络与高性能事件驱动仿真引擎)
 
 1. **Layer 1 · Fleet & Headway Network (`配车与发车间隔网络`)**: Coordinates terminal standby train releases in real time, active train counts during live rescheduling, and peak/off-peak fleet sizing in full-day planning.
-2. **Layer 2 · Routing & Overtake Network (`交路与越行方案网络`)**: Selects crossover short-turns during track closures, targeted short-turn loops during crowd surges, and express/local overtake patterns in full-day schedules.
-3. **Layer 3 · Dwell & Speed Regulation Network (`站停与精细控车网络`)**: Regulates station holding times, smooths headways across live schedule switches, and allocates dwell buffers for full-speed express overtakes.
+2. **Layer 2 · Service Routing & Turnback Network (`运行交路与折返网络`)**: Selects crossover short-turns during track closures, targeted short-turn loops during crowd surges, and multi-routing service mixes in full-day schedules.
+3. **Layer 3 · Pretrained Neural Dwell-Time Control Network (`预训练停站时间控制网络`)**: Regulates station dwell times in milliseconds, smooths headways across live schedule switches, and allocates dwell buffers against passenger fluctuations.
 4. **High-Performance Event-Driven Simulation Engine (`6.0× 高性能事件驱动仿真引擎与安全校验`)**: Runs parallel rollouts in `95.7 ms` (`6.0×` faster than serial baseline simulation) and filters out any infeasible interlocking action before execution across shadow forecast, dispatcher-advisory, and scoped autonomous deployment stages.
 
 ---
