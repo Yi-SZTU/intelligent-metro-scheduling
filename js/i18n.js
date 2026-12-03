@@ -33,7 +33,7 @@ export const I18N = {
       {
         badge: "01 / 04",
         caption:
-          "28-min track outage recovery: crossover short-turns, standby train release, and 94% capacity retention.",
+          "28-min outage recovery: crossover short-turns, standby release & 96% capacity.",
         href: "#stage1",
       },
       {
@@ -226,7 +226,7 @@ export const I18N = {
     heroSlides: [
       {
         badge: "01 / 04",
-        caption: "28 分钟区间中断恢复：组织渡线小交路折返与热备车上线补空，走廊运能保持 94%。",
+        caption: "28 分钟区间中断恢复：组织渡线小交路折返与热备车上线补空，走廊运能保持 96%。",
         href: "#stage1",
       },
       {
