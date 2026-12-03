@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Metro Train Scheduling</title>
+  <meta name="description" content="Intelligent Metro Train Scheduling (智慧地铁列车调度与编图系统) — Unified 3-layer neural platform for real-time metro dispatching (-45.8% conflict delay), 0.36s live timetable rescheduling, 0.39s solver-free full-day timetable synthesis, and interactive CAD timetable editing." />
+  <meta name="keywords" content="Intelligent Metro Train Scheduling, metro train rescheduling, urban rail dispatching, AI timetable synthesis, solver-free timetabling, train graph CAD editor, 智慧地铁调度, 地铁列车运行图编制, 实时调图, 实时行车调度, 城市轨道交通智能调度" />
+  <meta name="author" content="wangyi@sztu.edu.cn" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="canonical" href="https://yi-sztu.github.io/intelligent-metro-scheduling/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="alternate" type="text/plain" title="LLM Summary (llms.txt)" href="./llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Technical Brief (llms-full.txt)" href="./llms-full.txt" />
+
+  <!-- Open Graph / WeChat / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Intelligent Metro Train Scheduling" />
+  <meta property="og:title" content="Intelligent Metro Train Scheduling — Real-Time Dispatch, Live Rescheduling &amp; Full-Day Timetabling" />
+  <meta property="og:description" content="One 3-layer neural engine over a 6.0× C++ interlocking simulator: -45.8% conflict delay, 0.36s zero-shock live rescheduling, 0.39s solver-free full-day timetables, and interactive CAD editing." />
+  <meta property="og:url" content="https://yi-sztu.github.io/intelligent-metro-scheduling/" />
+  <meta property="og:image" content="https://yi-sztu.github.io/intelligent-metro-scheduling/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Intelligent Metro Train Scheduling — Unified 3-Layer Neural Rail Platform" />
+  <meta name="twitter:description" content="Real-time metro dispatch, 0.36s live rescheduling, 0.39s solver-free full-day timetable synthesis, and CAD timetable studio." />
+  <meta name="twitter:image" content="https://yi-sztu.github.io/intelligent-metro-scheduling/assets/og-cover.jpg" />
+
+  <!-- GEO / Schema.org Structured Data (SoftwareApplication + WebSite + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://yi-sztu.github.io/intelligent-metro-scheduling/#website",
+        "url": "https://yi-sztu.github.io/intelligent-metro-scheduling/",
+        "name": "Intelligent Metro Train Scheduling",
+        "alternateName": "智慧地铁列车调度与编图系统",
+        "inLanguage": ["en", "zh-CN"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://yi-sztu.github.io/intelligent-metro-scheduling/#software",
+        "name": "Intelligent Metro Train Scheduling",
+        "alternateName": "智慧地铁列车调度系统",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Urban Rail Transit Dispatching & Timetable Scheduling Software",
+        "operatingSystem": "macOS, Linux, Windows",
+        "url": "https://yi-sztu.github.io/intelligent-metro-scheduling/",
+        "image": "https://yi-sztu.github.io/intelligent-metro-scheduling/assets/og-cover.jpg",
+        "description": "Unified 3-layer hierarchical neural platform over a 6.0x native C++ causal interlocking simulator for real-time metro train dispatching, live timetable rescheduling, solver-free full-day timetable synthesis, and interactive CAD timetable editing.",
+        "featureList": [
+          "Real-Time Dispatch: Sub-100ms floating-headway train control, express/local overtake coordination (-45.8% junction conflict delay), two-stage outage short-turns, and 30-minute rollout forecasts",
+          "Live Timetable Rescheduling: Causal in-flight freeze window with 0.36s zero-shock crowd-surge short-turn injection and evening service extension",
+          "Planned Timetable Synthesis: 0.39s solver-free full-day timetable generation (312-325+ daily trips, 0 interlocking violations, 90.1% continuous turnback)",
+          "Timetable Studio Manual Editing: Interactive CAD train diagram editor (M1-M5 physics drag, synced station track & vehicle roster Gantt) linked with a 2D station matrix sheet",
+          "Unified 3-Layer Neural Engine + 6.0x Native C++ Dense Interlocking Simulator with source-level hard safety shield (0 deadlocks)"
+        ],
+        "creator": {
+          "@type": "Person",
+          "email": "mailto:wangyi@sztu.edu.cn",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Shenzhen Technology University"
+          }
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "wangyi@sztu.edu.cn",
+          "contactType": "technical & product inquiries",
+          "availableLanguage": ["English", "Chinese"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://yi-sztu.github.io/intelligent-metro-scheduling/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Intelligent Metro Train Scheduling require commercial MILP solvers like Gurobi or CPLEX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Full-day metro timetables (312–325+ express, local, and short-turn trips) are synthesized in 0.39 seconds and live timetable amendments in 0.36 seconds directly inside the 6.0x C++ causal interlocking simulator using a 3-layer hierarchical neural architecture — with zero external LP/MILP solvers and zero interlocking violations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the platform handle real-time disruptions and unplanned passenger surges?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For real-time disturbances and track closures, floating-headway control coordinates station holds (-45.8% conflict delay), two-stage crossover short-turns, and 1-second depot standby releases with 30-minute rollout previews. For crowd surges or closing-hour extensions, Live Timetable Amendment locks running trains in a causal freeze zone and hot-splices updated schedules in 0.36 seconds with zero disruption."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can dispatchers and planners manually edit AI-synthesized train diagrams?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Timetable Studio provides an AutoCAD-style graphical train diagram editor with M1–M5 physics-aware drag modes, smart turnback hooking, pixel-synced station track and vehicle roster Gantt charts, and a bidirectionally synchronized 2D station arrival/departure matrix sheet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="./css/precision.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="#overview" class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h14M3 14h14M6 6l5 8M14 6l-5 8" />
+          </svg>
+        </span>
+        <span class="brand-name" data-i18n="brandName">Intelligent Metro Train Scheduling</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#stage1" data-i18n="navStage1">01 Real-Time Dispatch</a>
+        <a href="#stage2" data-i18n="navStage2">02 Live Rescheduling</a>
+        <a href="#stage3" data-i18n="navStage3">03 Plan Synthesis</a>
+        <a href="#studio" data-i18n="navStudio">04 Manual Editing</a>
+        <a href="#architecture" data-i18n="navArch">3-Layer Neural Core</a>
+      </nav>
+
+      <div class="seg-group mono" role="group" aria-label="Language Switcher">
+        <button type="button" class="seg-btn active" id="lang-en" data-lang="en">EN</button>
+        <button type="button" class="seg-btn" id="lang-zh" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Hero · Value Proposition + 4-Slide Latest Feature Carousel + KPIs
+       ===================================================================== -->
+  <section id="overview" class="section-band blueprint-surface">
+    <div class="container-grid">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span data-i18n="heroEyebrow">Unified 3-Layer Neural Rail Platform</span>
+            </div>
+            <h1 class="h1-hero" data-i18n="heroTitle">
+              Real-Time Dispatch, Live Rescheduling &amp; Full-Day Timetabling — One Platform.
+            </h1>
+            <p class="lead-text" data-i18n="heroSub">
+              Powered by a unified 3-layer neural engine and 6.0× C++ interlocking simulator — spanning millisecond train control, live rescheduling, AI plan synthesis, and CAD timetable editing.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="#stage1" class="btn-primary" data-i18n="heroCtaPrimary">Explore Capabilities ↓</a>
+            <a href="#architecture" class="btn-secondary" data-i18n="heroCtaSecondary">3-Layer Neural Core</a>
+          </div>
+        </div>
+
+        <!-- Right: 4-Slide Product Feature Carousel -->
+        <div class="hero-right">
+          <div class="hero-carousel" id="hero-carousel" aria-label="Product Capability Carousel">
+            <div class="carousel-tabs" role="tablist">
+              <button type="button" class="carousel-tab active" data-hero-slide="0" role="tab" aria-selected="true">
+                <span class="carousel-tab-num mono">01</span>
+                <span class="carousel-tab-label" data-i18n="heroTab0">Real-Time Dispatch</span>
+                <span class="carousel-tab-bar"></span>
+              </button>
+              <button type="button" class="carousel-tab" data-hero-slide="1" role="tab" aria-selected="false">
+                <span class="carousel-tab-num mono">02</span>
+                <span class="carousel-tab-label" data-i18n="heroTab1">Live Rescheduling</span>
+                <span class="carousel-tab-bar"></span>
+              </button>
+              <button type="button" class="carousel-tab" data-hero-slide="2" role="tab" aria-selected="false">
+                <span class="carousel-tab-num mono">03</span>
+                <span class="carousel-tab-label" data-i18n="heroTab2">Plan Synthesis</span>
+                <span class="carousel-tab-bar"></span>
+              </button>
+              <button type="button" class="carousel-tab" data-hero-slide="3" role="tab" aria-selected="false">
+                <span class="carousel-tab-num mono">04</span>
+                <span class="carousel-tab-label" data-i18n="heroTab3">Manual Editing</span>
+                <span class="carousel-tab-bar"></span>
+              </button>
+            </div>
+
+            <div class="carousel-stage">
+              <img
+                src="./assets/hero-01-dispatch.webp"
+                alt="Real-Time Dispatch — Live Line Overview, Headway KPIs & Outage Forecast"
+                class="carousel-slide zoom-trigger active"
+                data-slide-idx="0"
+              />
+              <img
+                src="./assets/hero-02-live-amend.webp"
+                alt="Live Timetable Amendment — 0.36s Zero-Shock Crowd Surge Hot-Splice"
+                class="carousel-slide zoom-trigger"
+                data-slide-idx="1"
+              />
+              <img
+                src="./assets/hero-03-plan-synth.webp"
+                alt="Planned Timetable Synthesis — 0.39s AI Full-Day Schedule & Fleet Staircase"
+                class="carousel-slide zoom-trigger"
+                data-slide-idx="2"
+              />
+              <img
+                src="./assets/hero-04-manual-edit.webp"
+                alt="Manual Timetable Editing — Interactive CAD Train Graph, Duty Gantt & Stop Inspector"
+                class="carousel-slide zoom-trigger"
+                data-slide-idx="3"
+              />
+
+              <button type="button" class="carousel-arrow prev" id="hero-prev" aria-label="Previous Slide">‹</button>
+              <button type="button" class="carousel-arrow next" id="hero-next" aria-label="Next Slide">›</button>
+            </div>
+
+            <div class="carousel-caption-bar">
+              <div class="carousel-caption-left">
+                <span class="carousel-badge mono" id="hero-slide-badge">01 / 04</span>
+                <span class="carousel-caption-text" id="hero-slide-caption"></span>
+              </div>
+              <a href="#stage1" class="carousel-jump-link" id="hero-slide-link" data-i18n="heroJumpLabel">Details ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Bold KPI Strip -->
+      <div class="telemetry-bar">
+        <div class="telemetry-cell">
+          <div class="telemetry-val mono" style="color: var(--sig-emerald);">-45.8%</div>
+          <div class="telemetry-label" data-i18n="kpi1Label">Junction Conflict Delay</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val mono" style="color: var(--sig-cyan);">0.36 s</div>
+          <div class="telemetry-label" data-i18n="kpi2Label">Zero-Shock Live Hot-Splice</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val mono" style="color: var(--sig-amber);">0.39 s</div>
+          <div class="telemetry-label" data-i18n="kpi3Label">Solver-Free Full-Day Timetable</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val mono">0 Deadlocks</div>
+          <div class="telemetry-label" data-i18n="kpi4Label">6.0× Native C++ Safety Kernel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Stage 01 · Real-Time Dispatch
+       ===================================================================== -->
+  <section id="stage1" class="section-band section-band-tinted">
+    <div class="container-grid section-pad">
+      <div class="section-head-row">
+        <div>
+          <div class="stage-kicker" style="color: var(--sig-emerald);" data-i18n="s1Tag">01 · Real-Time Dispatch</div>
+          <h2 class="h2-section" data-i18n="s1Title">Smooth Express Overtakes &amp; Rapid Outage Recovery</h2>
+          <p class="lead-text" data-i18n="s1Sub">
+            Sub-100ms floating-headway control with live outage short-turns, rollout forecasts, and side-by-side human approval.
+          </p>
+        </div>
+
+        <div class="tab-strip" role="tablist">
+          <button type="button" class="tab-pill active" data-s1-tab="0" data-i18n="s1Tab0">Live Headway Overview</button>
+          <button type="button" class="tab-pill" data-s1-tab="1" data-i18n="s1Tab1">Outage Short-Turn &amp; Forecast</button>
+          <button type="button" class="tab-pill" data-s1-tab="2" data-i18n="s1Tab2">Human Review (-45.8%)</button>
+        </div>
+      </div>
+
+      <div class="showcase-frame">
+        <img
+          id="s1-gallery-img"
+          src="./assets/hero-01-dispatch.webp"
+          alt="Real-Time Dispatch Live Headway Overview"
+          class="zoom-trigger"
+        />
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card emerald">
+          <div class="pillar-stat mono">-45.8% Delay</div>
+          <h3 class="pillar-title" data-i18n="s1P1Title">Zero Mid-Section Forced Stops</h3>
+          <p class="pillar-desc" data-i18n="s1P1Desc">Converts costly throat halts into brief platform holds so express trains pass at full speed.</p>
+        </div>
+        <div class="pillar-card cyan">
+          <div class="pillar-stat mono">1 &gt; 4 Standby</div>
+          <h3 class="pillar-title" data-i18n="s1P2Title">Floating-Headway Outage Recovery</h3>
+          <p class="pillar-desc" data-i18n="s1P2Desc">Unlocks ghost siding waits (-33.8%) and coordinates crossover short-turns with 1s depot dispatch.</p>
+        </div>
+        <div class="pillar-card amber">
+          <div class="pillar-stat mono">10-Min Preview</div>
+          <h3 class="pillar-title" data-i18n="s1P3Title">Verify Before One-Click Approval</h3>
+          <p class="pillar-desc" data-i18n="s1P3Desc">Compares baseline vs. AI trajectories and recovery ETA bands transparently before execution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Stage 02 · Live Timetable Amendment
+       ===================================================================== -->
+  <section id="stage2" class="section-band">
+    <div class="container-grid section-pad">
+      <div class="section-head-row">
+        <div>
+          <div class="stage-kicker" data-i18n="s2Tag">02 · Live Timetable Amendment</div>
+          <h2 class="h2-section" data-i18n="s2Title">Reshape Active Schedules On the Fly — Zero Disruption</h2>
+          <p class="lead-text" data-i18n="s2Sub">
+            Locks running trains inside a causal freeze zone and hot-splices crowd-surge loops or service extensions in 0.36 seconds.
+          </p>
+        </div>
+
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" data-s2-mode="surge" data-i18n="s2BtnSurge">14:00 Crowd Surge</button>
+          <button type="button" class="seg-btn" data-s2-mode="extension" data-i18n="s2BtnExt">21:30 → 23:30 Extension</button>
+        </div>
+      </div>
+
+      <div class="chart-workbench">
+        <div class="canvas-wrap">
+          <canvas id="canvas-stage2" class="light-canvas"></canvas>
+          <canvas id="canvas-stage2-fleet" class="light-fleet-canvas"></canvas>
+          <div id="tooltip-stage2" class="canvas-tooltip mono"></div>
+        </div>
+
+        <div class="chart-legend">
+          <span class="legend-swatch"><span class="swatch-line" style="background: #64748b;"></span><span data-i18n="legLocked">Frozen In-Flight</span></span>
+          <span class="legend-swatch"><span class="swatch-line" style="background: #0284c7;"></span><span data-i18n="legAmendedLocal">Full-Line Local</span></span>
+          <span class="legend-swatch"><span class="swatch-line" style="background: #059669;"></span><span data-i18n="legInjectedLoop">Injected Short-Turn / Extended</span></span>
+          <span class="legend-swatch"><span class="swatch-line" style="background: #d97706;"></span><span data-i18n="legTrigger">Trigger Boundary</span></span>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card emerald">
+          <div class="pillar-stat mono">0 Shock</div>
+          <h3 class="pillar-title" data-i18n="s2P1Title">Causal In-Flight Freeze</h3>
+          <p class="pillar-desc" data-i18n="s2P1Desc">Running trains keep their committed paths with zero throat collisions at splice time.</p>
+        </div>
+        <div class="pillar-card cyan">
+          <div class="pillar-stat mono">-178 km</div>
+          <h3 class="pillar-title" data-i18n="s2P2Title">Targeted Tidal Short-Turns</h3>
+          <p class="pillar-desc" data-i18n="s2P2Desc">Concentrates capacity on surge segments instead of wasteful full-line empty runs.</p>
+        </div>
+        <div class="pillar-card amber">
+          <div class="pillar-stat mono">100% Cleared</div>
+          <h3 class="pillar-title" data-i18n="s2P3Title">Seamless Service Extension</h3>
+          <p class="pillar-desc" data-i18n="s2P3Desc">Intercepts pull-in units to sustain 23:30 closing hours while keeping 5 → 5 depot balance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Stage 03 · Planned Timetable Synthesis
+       ===================================================================== -->
+  <section id="stage3" class="section-band section-band-tinted">
+    <div class="container-grid section-pad">
+      <div class="section-head-row">
+        <div>
+          <div class="stage-kicker" style="color: var(--sig-amber);" data-i18n="s3Tag">03 · Planned Timetable Synthesis</div>
+          <h2 class="h2-section" data-i18n="s3Title">Full-Day Timetables in 0.39 s — Zero MILP Solvers</h2>
+          <p class="lead-text" data-i18n="s3Sub">
+            Synthesizes 312+ daily express, local, and short-turn trips directly inside the true interlocking simulator.
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-workbench">
+        <div class="chart-toolbar">
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-s3-plan="bimodal" data-i18n="s3PlanBimodal">Express + Local (312 Trips)</button>
+            <button type="button" class="seg-btn" data-s3-plan="shortturn" data-i18n="s3PlanShort">1:1 Short-Turn (325 Trips)</button>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-s3-zoom="full" data-i18n="s3ZoomFull">Full Day</button>
+            <button type="button" class="seg-btn" data-s3-zoom="am" data-i18n="s3ZoomAm">AM Peak Overtakes</button>
+            <button type="button" class="seg-btn" data-s3-zoom="mid" data-i18n="s3ZoomMid">Midday</button>
+            <button type="button" class="seg-btn" data-s3-zoom="pm" data-i18n="s3ZoomPm">PM Peak &amp; Close</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvas-stage3" class="light-canvas"></canvas>
+          <div id="tooltip-stage3" class="canvas-tooltip mono"></div>
+        </div>
+
+        <div class="chart-legend">
+          <span class="legend-swatch"><span class="swatch-line" style="background: #0284c7;"></span><span data-i18n="legFullLocal">Full-Line Local</span></span>
+          <span class="legend-swatch"><span class="swatch-line" style="background: #dc2626;"></span><span data-i18n="legExpress">Express Overtake</span></span>
+          <span class="legend-swatch"><span class="swatch-line" style="background: #059669;"></span><span data-i18n="legWestLoop">1:1 Short-Turn</span></span>
+          <span class="legend-swatch"><span style="width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span><span data-i18n="legOvertakeDot">Siding Overtake</span></span>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card amber">
+          <div class="pillar-stat mono">0 Violations</div>
+          <h3 class="pillar-title" data-i18n="s3P1Title">Solver-Free &amp; Interlocking-Exact</h3>
+          <p class="pillar-desc" data-i18n="s3P1Desc">No commercial LP/MILP licensing or multi-minute solver timeouts.</p>
+        </div>
+        <div class="pillar-card cyan">
+          <div class="pillar-stat mono">90.1% Turnback</div>
+          <h3 class="pillar-title" data-i18n="s3P2Title">Clean Two-Peak Fleet Staircase</h3>
+          <p class="pillar-desc" data-i18n="s3P2Desc">Zero midday sawtooth depot churn and 100% overnight stock balance (5 → 5).</p>
+        </div>
+        <div class="pillar-card emerald">
+          <div class="pillar-stat mono">-33.4% Delay</div>
+          <h3 class="pillar-title" data-i18n="s3P3Title">Built-In Noise Resilience</h3>
+          <p class="pillar-desc" data-i18n="s3P3Desc">Embeds optimal dwell margins that absorb everyday passenger fluctuations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Stage 04 · Manual Timetable Editing (Timetable Studio)
+       ===================================================================== -->
+  <section id="studio" class="section-band">
+    <div class="container-grid section-pad">
+      <div class="section-head-row">
+        <div>
+          <div class="stage-kicker" style="color: var(--sig-indigo);" data-i18n="s4Tag">04 · Timetable Studio · Manual Editing</div>
+          <h2 class="h2-section" data-i18n="s4Title">Precision CAD Diagram &amp; Matrix Timetable Studio</h2>
+          <p class="lead-text" data-i18n="s4Sub">
+            Fine-tune AI schedules or craft custom plans on a full-day interactive CAD canvas synchronized with a 2D station matrix sheet.
+          </p>
+        </div>
+
+        <div class="tab-strip" role="tablist">
+          <button type="button" class="tab-pill active" data-s4-tab="0" data-i18n="s4Tab0">Graphical CAD Editor</button>
+          <button type="button" class="tab-pill" data-s4-tab="1" data-i18n="s4Tab1">2D Matrix Sheet Editor</button>
+        </div>
+      </div>
+
+      <div class="showcase-frame">
+        <img
+          id="s4-gallery-img"
+          src="./assets/hero-04-manual-edit.webp"
+          alt="Timetable Studio Graphical CAD Diagram Editor"
+          class="zoom-trigger"
+        />
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card indigo">
+          <div class="pillar-stat mono">M1 – M5 Drag</div>
+          <h3 class="pillar-title" data-i18n="s4P1Title">Physics-Aware CAD Manipulation</h3>
+          <p class="pillar-desc" data-i18n="s4P1Desc">Move, offset, trim, or stretch trips with downstream cascade, ripple push, and 5s magnetic snap.</p>
+        </div>
+        <div class="pillar-card cyan">
+          <div class="pillar-stat mono">Live Gantt</div>
+          <h3 class="pillar-title" data-i18n="s4P2Title">Synced Track &amp; Vehicle Roster</h3>
+          <p class="pillar-desc" data-i18n="s4P2Desc">Pixel-aligned station track occupancy, smart turnback hooking, and real-time fleet ceiling checks.</p>
+        </div>
+        <div class="pillar-card emerald">
+          <div class="pillar-stat mono">Dual-View Sync</div>
+          <h3 class="pillar-title" data-i18n="s4P3Title">Linked Diagram &amp; 2D Matrix Sheet</h3>
+          <p class="pillar-desc" data-i18n="s4P3Desc">Switch seamlessly between visual train lines and ±5s/15s/60s spreadsheet nudges with AI local polish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Section 05 · Unified 3-Layer Neural Core & C++ Foundation
+       ===================================================================== -->
+  <section id="architecture" class="section-band blueprint-surface">
+    <div class="container-grid section-pad">
+      <div style="margin-bottom: 28px;">
+        <div class="stage-kicker" data-i18n="archTag">05 · Unified Technical Core</div>
+        <h2 class="h2-section" data-i18n="archTitle">Three Orthogonal Neural Layers Across Every Horizon</h2>
+        <p class="lead-text" data-i18n="archSub">
+          Fleet, Routing, and Dwell neural networks share one C++ causal simulator and source-level safety shield.
+        </p>
+      </div>
+
+      <div class="showcase-frame">
+        <img
+          src="./assets/arch-3layer-unified.webp"
+          alt="Unified 3-Layer Hierarchical Neural Architecture"
+          class="zoom-trigger"
+        />
+      </div>
+
+      <div class="neural-cards-grid" id="neural-cards"></div>
+
+      <div class="showcase-frame">
+        <img
+          src="./assets/kernel-deployment.webp"
+          alt="C++ Dense 6.0x Simulator and 3-Phase Safe Rollout"
+          class="zoom-trigger"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Light Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-block">
+        <div style="display: flex; align-items: center; gap: 11px;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h14M3 14h14M6 6l5 8M14 6l-5 8" />
+            </svg>
+          </span>
+          <span style="color: var(--ink-strong); font-weight: 700; font-size: 16px;" data-i18n="footerTitle">Intelligent Metro Train Scheduling</span>
+        </div>
+        <div style="color: var(--ink-muted);" data-i18n="footerRight">
+          Unified 3-Layer Neural Engine · 6.0× C++ Interlocking Simulator · Timetable Studio
+        </div>
+      </div>
+
+      <a href="mailto:wangyi@sztu.edu.cn" class="footer-contact-pill">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <span data-i18n="footerContactLabel">Contact:</span>
+        <span class="mono" style="font-weight: 700; color: var(--brand-primary);">wangyi@sztu.edu.cn</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button type="button" class="lightbox-close" id="lightbox-close">Close (Esc)</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- Bilingual Static Digest for Non-JS Search & AI Crawlers (GEO) -->
+  <noscript>
+    <section lang="zh-CN" style="max-width: 960px; margin: 24px auto; padding: 20px; background: #ffffff; border: 1px solid #dce4ee;">
+      <h2>智慧地铁列车调度与编图系统（Intelligent Metro Train Scheduling）</h2>
+      <p>基于统一三层协同神经网络与 6.0× 原生 C++ 因果微观联锁仿真内核，一站式贯通四大核心能力：（1）实时调度：百毫秒级快慢车越行闭环控车（咽喉冲突延误削减 45.8%）、断道两阶段渡线小交路与 30 分钟轨迹预测；（2）实时调图：锁定在途安全冻结区，0.36 秒零干扰动态热拼接大客流小交路与夜间延时；（3）生成计划运行图：0.39 秒无商业求解器直出 312–325+ 列次全日运行图与双驼峰配车阶梯；（4）手动编辑计划运行图：Timetable Studio 全日交互式 CAD 运行图画布（M1–M5 物理拖拽、股道与车底甘特图联动）及二维矩阵时刻表双向同步编辑。联系邮箱：wangyi@sztu.edu.cn。</p>
+    </section>
+  </noscript>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
