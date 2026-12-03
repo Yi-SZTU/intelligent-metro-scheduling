@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 656" width="1360" height="656" role="img" aria-label="高性能事件驱动仿真引擎">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <!-- Pure Light Canvas -->
+  <rect width="1360" height="656" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="680" y="50" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" fill="#0f294a" letter-spacing="-0.4">高性能事件驱动仿真引擎</text>
+  <text x="680" y="80" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#64748b">毫秒级并行推演与安全解耦的三阶段现场投运架构</text>
+  <line x1="36" y1="104" x2="1324" y2="104" stroke="#dce4ee" stroke-width="1.2"/>
+
+  <!-- Left Card: Event-Driven Micro-Simulation Core -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="126" width="628" height="502" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  </g>
+  <text x="56" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">1. 事件驱动微观仿真内核</text>
+
+  <!-- Speedup Benchmark Chart -->
+  <rect x="56" y="190" width="588" height="168" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="76" y1="206" x2="76" y2="342" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Serial Baseline Bar (574.9 ms) -->
+  <rect x="77" y="214" width="520" height="46" rx="4" fill="#64748b"/>
+  <text x="92" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff">传统串行基准仿真 (574.9 ms)</text>
+
+  <!-- Event-Driven + Parallel Rollout Bar (95.7 ms = 87px proportional width) -->
+  <rect x="77" y="282" width="52" height="46" fill="#0284c7"/>
+  <rect x="129" y="282" width="36" height="46" rx="3" fill="#059669"/>
+  <text x="178" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">事件驱动引擎 + 并行推演</text>
+  <rect x="178" y="311" width="166" height="24" rx="5" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="261" y="327" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#047857">95.7 ms · 6.0× 提速</text>
+
+  <line x1="56" y1="370" x2="644" y2="370" stroke="#e2e8f0" stroke-width="1"/>
+  
+    <g>
+      <rect x="56" y="382" width="588" height="62" rx="8" fill="#f8fafc" stroke="#dce4ee" stroke-width="1.2"/>
+      <rect x="64" y="393" width="40" height="40" rx="8" fill="#0284c7"/>
+      
+      <line x1="75" y1="405" x2="75" y2="422" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <polyline points="71,418 75,422 79,418" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="83" y1="406" x2="95" y2="406" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="83" y1="413" x2="92" y2="413" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="83" y1="420" x2="89" y2="420" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="118" y="409" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">整数索引事件堆调度</text>
+      <text x="118" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">按事件时刻直接跳转推进，消除逐秒轮询开销</text>
+    </g>
+    <g>
+      <rect x="56" y="456" width="588" height="62" rx="8" fill="#f8fafc" stroke="#dce4ee" stroke-width="1.2"/>
+      <rect x="64" y="467" width="40" height="40" rx="8" fill="#059669"/>
+      
+      <line x1="73" y1="481" x2="95" y2="481" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="73" y1="493" x2="95" y2="493" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="79" y1="481" x2="89" y2="493" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="118" y="483" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">精确配线与信号联锁规则</text>
+      <text x="118" y="504" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">完整还原道岔锁闭、区段占用与折返股道容量</text>
+    </g>
+    <g>
+      <rect x="56" y="530" width="588" height="62" rx="8" fill="#f8fafc" stroke="#dce4ee" stroke-width="1.2"/>
+      <rect x="64" y="541" width="40" height="40" rx="8" fill="#0f294a"/>
+      
+      <circle cx="76" cy="561" r="2.6" fill="#ffffff"/>
+      <path d="M79 561 H84 L91 554 M84 561 L91 568" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="95" y1="551" x2="95" y2="571" stroke="#93c5fd" stroke-width="2" stroke-dasharray="2.5,2.5"/>
+      <text x="118" y="557" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">严格实时推演边界</text>
+      <text x="118" y="578" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">并行分支推演隔离未来随机扰动，杜绝超前假设</text>
+    </g>
+
+  <!-- Right Card: Safety-Decoupled Field Integration -->
+  <g filter="url(#cardShadow)">
+    <rect x="696" y="126" width="628" height="502" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  </g>
+  <text x="716" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">2. 安全解耦的现场投运架构</text>
+
+  
+    <g>
+      <rect x="716" y="208" width="126" height="108" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="779.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">实时列车与</text>
+      <text x="779.0" y="277" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">信号状态</text>
+    </g>
+    <g>
+      <line x1="846" y1="262.0" x2="865" y2="262.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="860,257.5 865,262.0 860,266.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="870" y="208" width="126" height="108" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="933.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">事件驱动</text>
+      <text x="933.0" y="277" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">在线数字孪生</text>
+    </g>
+    <g>
+      <line x1="1000" y1="262.0" x2="1019" y2="262.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="1014,257.5 1019,262.0 1014,266.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="1024" y="208" width="126" height="108" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+      <text x="1087.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">三层神经网络</text>
+      <text x="1087.0" y="277" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">+ 可行性校验</text>
+    </g>
+    <g>
+      <line x1="1154" y1="262.0" x2="1173" y2="262.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="1168,257.5 1173,262.0 1168,266.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="1178" y="208" width="126" height="108" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="1241.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">独立安全联锁</text>
+      <text x="1241.0" y="277" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">与现场执行</text>
+    </g>
+
+  <line x1="716" y1="344" x2="1304" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="716" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0284c7">渐进式三阶段安全投运路径</text>
+
+  
+    <g>
+      <rect x="716" y="434" width="176" height="168" rx="9" fill="#f8fafc" stroke="#dce4ee" stroke-width="1.2"/>
+      <path d="M717 442 Q717 435 724 435 H884 Q891 435 891 442" fill="none" stroke="#64748b" stroke-width="3.5"/>
+      <rect x="770.0" y="452" width="68" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="804.0" y="467" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">Phase 1</text>
+      <text x="804.0" y="500" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">只读影子推演</text>
+      <text x="804.0" y="528" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">旁路接入实时状态</text>
+      <text x="804.0" y="549" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">输出未来运行线预测</text>
+    </g>
+    <g>
+      <line x1="897" y1="518" x2="917" y2="518" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="912,513.5 917,518 912,522.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="922" y="418" width="176" height="184" rx="9" fill="#f0f9ff" stroke="#dce4ee" stroke-width="1.2"/>
+      <path d="M923 426 Q923 419 930 419 H1090 Q1097 419 1097 426" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+      <rect x="976.0" y="436" width="68" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1010.0" y="451" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0284c7">Phase 2</text>
+      <text x="1010.0" y="484" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">人机协同辅助</text>
+      <text x="1010.0" y="512" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">并列展示推荐方案</text>
+      <text x="1010.0" y="533" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">调度员核对一键下发</text>
+    </g>
+    <g>
+      <line x1="1103" y1="518" x2="1123" y2="518" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="1118,513.5 1123,518 1118,522.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="1128" y="402" width="176" height="200" rx="9" fill="#ecfdf5" stroke="#dce4ee" stroke-width="1.2"/>
+      <path d="M1129 410 Q1129 403 1136 403 H1296 Q1303 403 1303 410" fill="none" stroke="#059669" stroke-width="3.5"/>
+      <rect x="1182.0" y="420" width="68" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1216.0" y="435" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#059669">Phase 3</text>
+      <text x="1216.0" y="468" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">受控闭环控车</text>
+      <text x="1216.0" y="496" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">在联锁安全边界内</text>
+      <text x="1216.0" y="517" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">自动执行站台短停调整</text>
+    </g>
+</svg>
