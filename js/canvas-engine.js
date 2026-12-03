@@ -5,14 +5,14 @@
 
 const PATTERN_LABELS = {
   en: {
-    L: "Full-Line Local",
-    E: "Express",
+    L: "Full-Line Service",
+    E: "Express Service",
     L_west: "West Short-Turn",
     L_east: "East Short-Turn",
   },
   zh: {
-    L: "全程慢车",
-    E: "大站快车",
+    L: "全程车",
+    E: "大站直达车",
     L_west: "西段小交路",
     L_east: "东段小交路",
   },
@@ -602,13 +602,13 @@ export class DispatchCanvasController {
         ? `
         <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">车次 ${hit.id} · ${this.patternName(hit.p)}</div>
         <div>担当车底：<span style="color:#0284c7;font-weight:600">${hit.v || "自动接续"}</span></div>
-        <div>越行待避：${hit.w} 秒 · 联锁冲突：<span style="color:#059669;font-weight:700">0</span></div>
+        <div>停站调控：+${hit.w} 秒 · 联锁冲突：<span style="color:#059669;font-weight:700">0</span></div>
         <div>起止时刻：${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
       `
         : `
         <div style="font-weight:700;color:#0f294a;margin-bottom:3px;">Trip ${hit.id} · ${this.patternName(hit.p)}</div>
         <div>Trainset: <span style="color:#0284c7;font-weight:600">${hit.v || "Auto-Linked"}</span></div>
-        <div>Siding Hold: ${hit.w} s · Conflicts: <span style="color:#059669;font-weight:700">0</span></div>
+        <div>Dwell Buffer: +${hit.w} s · Conflicts: <span style="color:#059669;font-weight:700">0</span></div>
         <div>Time: ${formatClock(hit.s[0][1])} → ${formatClock(hit.s[hit.s.length - 1][2])}</div>
       `;
       tip.style.display = "block";
