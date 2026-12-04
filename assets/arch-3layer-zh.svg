@@ -341,13 +341,13 @@
   <rect x="904" y="511" width="128" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
   <text x="968" y="526" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">实时联锁状态</text>
 
-  <!-- Event-Driven Sim Engine Card -->
+  <!-- Native Dense Rail Simulation Kernel Card -->
   <rect x="882" y="550" width="172" height="136" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <text x="968" y="580" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#065f46">高性能事件驱动</text>
-  <text x="968" y="601" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#065f46">仿真引擎</text>
-  <rect x="902" y="616" width="132" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1"/>
-  <text x="968" y="634" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#047857">6.0× · 95.7 ms</text>
-  <text x="968" y="668" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">0 死锁保证</text>
+  <text x="968" y="580" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#065f46">原生稠密</text>
+  <text x="968" y="601" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#065f46">行车仿真内核</text>
+  <rect x="894" y="616" width="148" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="968" y="634" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">95.7 ms · 0 死锁</text>
+  <text x="968" y="668" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#047857">内嵌微观信号约束</text>
 
   <!-- Converging Arrows: 3 Neural Layers -> Shield -->
   
