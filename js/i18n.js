@@ -16,7 +16,7 @@ export const I18N = {
     heroTitle:
       "Real-Time Dispatch, Live Rescheduling, and Full-Day Timetabling in One System",
     heroSub:
-      "Built on a shared hierarchical neural architecture and a 6.0× high-performance event-driven simulation engine, covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.",
+      "Built on a shared hierarchical neural architecture and a Native Dense Rail Simulation Kernel with integrated microscopic signaling constraints — covering real-time train regulation, live schedule updates, automatic plan generation, and CAD diagram editing.",
     heroCtaPrimary: "Explore Capabilities ↓",
     heroCtaSecondary: "Hierarchical Neural Core",
 
@@ -63,7 +63,7 @@ export const I18N = {
     kpi3Val: "0.39 s",
     kpi3Label: "Full-Day Timetable Generation",
     kpi4Val: "0 Deadlocks",
-    kpi4Label: "6.0× Event-Driven Simulation Engine",
+    kpi4Label: "Native Dense Rail Simulation Kernel",
 
     s1Tag: "01 · Real-Time Dispatch",
     s1Title: "Pretrained Neural Dwell-Time Control & Outage Recovery",
@@ -170,7 +170,7 @@ export const I18N = {
     archTitle:
       "One Hierarchical Neural Engine Across Dispatch, Rescheduling, and Planning",
     archSub:
-      "Three hierarchical neural tiers coordinate fleet size, service routing, and station dwell-time control over one shared high-performance event-driven simulation engine.",
+      "Three hierarchical neural tiers coordinate fleet size, service routing, and station dwell-time control over a Native Dense Rail Simulation Kernel that enforces microscopic signaling constraints.",
     neuralCards: [
       {
         title: "Tier 1 · Fleet & Headway",
@@ -206,7 +206,7 @@ export const I18N = {
 
     footerTitle: "Intelligent Metro Train Scheduling",
     footerRight:
-      "Hierarchical Neural Engine · 6.0× Event-Driven Simulation Engine · Timetable Studio",
+      "Hierarchical Neural Engine · Native Dense Rail Simulation Kernel · Timetable Studio",
     footerContactLabel: "Contact:",
   },
 
@@ -222,7 +222,7 @@ export const I18N = {
     heroEyebrow: "基于分层协同神经网络的智能行车调度与编图",
     heroTitle: "实时控车、在线调图与全日运行图编制一体化平台",
     heroSub:
-      "依托同一套分层协同神经网络与 6.0× 高性能事件驱动仿真引擎，覆盖日常与故障实时控车、运行图在线调整、全日计划运行图自动生成及图形化手动编图。",
+      "依托分层协同神经网络与内嵌微观信号联锁约束的原生稠密行车仿真内核，统一覆盖日常与故障实时控车、运行图在线调整、全日计划运行图自动生成及图形化手动编图。",
     heroCtaPrimary: "查看核心功能 ↓",
     heroCtaSecondary: "分层协同神经网络",
 
@@ -265,7 +265,7 @@ export const I18N = {
     kpi3Val: "0.39 秒",
     kpi3Label: "全日计划运行图生成",
     kpi4Val: "0 死锁",
-    kpi4Label: "6.0× 高性能事件驱动仿真引擎",
+    kpi4Label: "原生稠密行车仿真内核",
 
     s1Tag: "01 · 实时调度",
     s1Title: "预训练神经网络停站时间控制与故障恢复",
@@ -361,7 +361,7 @@ export const I18N = {
     archTag: "05 · 分层协同神经网络架构",
     archTitle: "同一套分层协同神经网络，驱动实时控车、在线调图与全日排图",
     archSub:
-      "配车规模、运行交路与预训练停站时间控制三级神经网络协同决策，统一运行在高性能事件驱动仿真引擎之上。",
+      "配车规模、运行交路与预训练停站时间控制三级神经网络协同决策，统一运行在内嵌微观信号联锁约束的原生稠密行车仿真内核之上。",
     neuralCards: [
       {
         title: "第一级 · 配车与发车间隔网络",
@@ -396,7 +396,7 @@ export const I18N = {
     ],
 
     footerTitle: "智慧地铁列车调度与编图系统",
-    footerRight: "分层协同神经网络 · 6.0× 高性能事件驱动仿真引擎 · Timetable Studio 编图工作台",
+    footerRight: "分层协同神经网络 · 原生稠密行车仿真内核 · Timetable Studio 编图工作台",
     footerContactLabel: "联系邮箱：",
   },
 };
